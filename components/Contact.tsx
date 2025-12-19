@@ -82,7 +82,7 @@ const Contact: React.FC = () => {
                 value={formData.subject}
                 onChange={(e) => setFormData({...formData, subject: e.target.value})}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-blue-500 transition-all hover:bg-white/10 backdrop-blur-sm placeholder:text-slate-500/60"
-                placeholder="Project Inquiry, Collaboration, Question..."
+                placeholder="Write your subject here..."
                 required
               />
             </div>
@@ -98,7 +98,7 @@ const Contact: React.FC = () => {
                 value={formData.message}
                 onChange={(e) => setFormData({...formData, message: e.target.value})}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 focus:outline-none focus:border-blue-500 transition-all hover:bg-white/10 backdrop-blur-sm resize-none placeholder:text-slate-500/60"
-                placeholder="Tell me about your project, ideas, or anything you'd like to discuss..."
+                placeholder="Write your message here..."
                 required
               />
             </div>
