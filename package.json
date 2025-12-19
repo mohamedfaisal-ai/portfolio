@@ -13,7 +13,8 @@
     "@google/generative-ai": "^0.24.1",
     "groq-sdk": "^0.37.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
