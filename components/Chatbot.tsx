@@ -355,9 +355,9 @@ const Chatbot: React.FC = () => {
 
       {/* Fullscreen Chat Window */}
       {isFullscreen && (
-        <div className="fixed inset-0 z-[9999] bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900">
+        <div className="fixed inset-0 z-[9999] bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col">
           {/* Fullscreen Header */}
-          <div className="h-16 bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 flex justify-between items-center px-4 border-b border-slate-700/50">
+          <div className="h-16 flex-shrink-0 bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 flex justify-between items-center px-4 border-b border-slate-700/50">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full overflow-hidden">
                 <img 
@@ -392,7 +392,7 @@ const Chatbot: React.FC = () => {
           </div>
 
           {/* Fullscreen Chat Container */}
-          <div className="flex flex-col h-[calc(100vh-4rem)]">
+          <div className="flex-1 flex flex-col min-h-0">
             {/* Chat Messages Area */}
             <div 
               ref={scrollRef} 
