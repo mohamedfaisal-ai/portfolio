@@ -239,7 +239,7 @@ const Navbar: React.FC = () => {
               <div className="w-px h-4 bg-slate-700"></div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-                <span>Full Stack</span>
+                
               </div>
             </div>
           </div>

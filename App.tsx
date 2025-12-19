@@ -21,7 +21,7 @@ useEffect(() => {
     const isMobile = window.innerWidth < 768; // أقل من 768px = موبايل
     const pointsCount = isMobile ? 5 : 15;       // أقل عدد للنقاط على الموبايل
     const spacing = isMobile ? 30 : 30;          // نقاط الموبايل تنتشر أكثر
-    const maxDistance = isMobile ? 10 : 30;    // نقاط أقل للموبايل، أكتر للاب
+    const maxDistance = isMobile ? 15 : 30;    // نقاط أقل للموبايل، أكتر للاب
 
     setVantaEffect(
       (window as any).VANTA.NET({
