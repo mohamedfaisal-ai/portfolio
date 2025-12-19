@@ -15,31 +15,35 @@ const App: React.FC = () => {
   const vantaRef = useRef<HTMLDivElement>(null);
   const [vantaEffect, setVantaEffect] = useState<any>(null);
 
-  useEffect(() => {
-    // Fix: Access VANTA through window as any to resolve property not found error on Window type
-    if (!vantaEffect && (window as any).VANTA) {
-      setVantaEffect(
-        (window as any).VANTA.NET({
-          el: vantaRef.current,
-          mouseControls: false,
-          touchControls: false,
-          gyroControls: false,
-          minHeight: 200.0,
-          minWidth: 200.0,
-          scale: 1.0,
-          scaleMobile: 1.0,
-          color: 0x3b82f6,
-          backgroundColor: 0x020617,
-          points: 15.0,
-          maxDistance: 15.0,
-          spacing: 16.0
-        })
-      );
-    }
-    return () => {
-      if (vantaEffect) vantaEffect.destroy();
-    };
-  }, [vantaEffect]);
+useEffect(() => {
+  if (!vantaEffect && (window as any).VANTA) {
+    // تحديد عدد النقاط حسب حجم الشاشة
+    const isMobile = window.innerWidth < 768; // أقل من 768px = موبايل
+    const pointsCount = isMobile ? 8 : 14;    // نقاط أقل للموبايل، أكتر للاب
+
+    setVantaEffect(
+      (window as any).VANTA.NET({
+        el: vantaRef.current,
+        mouseControls: false,
+        touchControls: false,
+        gyroControls: false,
+        minHeight: 200.0,
+        minWidth: 200.0,
+        scale: 1.0,
+        scaleMobile: 1.0,
+        color: 0x3b82f6,
+        backgroundColor: 0x020617,
+        points: pointsCount,     // ← استخدم الرقم المناسب
+        maxDistance: isMobile ? 9 : 18,
+        spacing: isMobile ? 12 : 20
+      })
+    );
+  }
+  return () => {
+    if (vantaEffect) vantaEffect.destroy();
+  };
+}, [vantaEffect]);
+
 
   return (
     <div className="relative min-h-screen">
