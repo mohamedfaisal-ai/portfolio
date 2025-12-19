@@ -149,9 +149,14 @@ const Chatbot: React.FC = () => {
           {/* Header */}
           <div className="p-3 sm:p-4 bg-gradient-to-r from-slate-800/90 to-slate-900/90 flex justify-between items-center border-b border-slate-600/50">
             <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-indigo-600 to-purple-700 flex items-center justify-center">
-                <i className="fas fa-robot text-xs sm:text-sm text-white"></i>
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden">
+                <img 
+                  src="/my_image.jpg" 
+                  alt="Mohamed Faisal" 
+                  className="w-full h-full object-cover"
+                />
               </div>
+
               <div>
                 <h3 className="font-bold text-xs sm:text-sm text-slate-200">AI Assistant</h3>
                 <p className="text-[10px] sm:text-xs text-slate-400">Online</p>
@@ -313,12 +318,16 @@ const Chatbot: React.FC = () => {
           {/* Fullscreen Header */}
           <div className="h-12 sm:h-16 bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 flex justify-between items-center px-3 sm:px-6 border-b border-slate-700/50">
             <div className="flex items-center gap-2 sm:gap-4">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-indigo-600 to-purple-700 flex items-center justify-center">
-                <i className="fas fa-robot text-sm sm:text-lg text-white"></i>
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden">
+                <img 
+                  src="/my_image.jpg" 
+                  alt="Mohamed Faisal" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="max-w-[50vw] sm:max-w-none">
-                <h1 className="text-sm sm:text-base font-bold text-slate-200 truncate">Mohamed Faisal (AI Assistant)</h1>
-                <p className="text-[10px] sm:text-xs text-slate-400 truncate">Press ESC to exit (Fullscreen Mode)</p>
+                <h1 className="text-sm sm:text-base font-bold text-slate-200 truncate">AI Assistant</h1>
+                <p className="text-[10px] sm:text-xs text-slate-400 truncate">Online</p>
               </div>
             </div>
             
@@ -326,14 +335,14 @@ const Chatbot: React.FC = () => {
             <div className="flex items-center gap-1.5 sm:gap-2">
               <button 
                 onClick={() => setMessages([])}
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-colors text-slate-300"
+                className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-colors text-slate-300"
                 title="Clear chat"
               >
                 <i className="fas fa-trash-alt text-xs sm:text-sm"></i>
               </button>
               <button 
                 onClick={() => setIsFullscreen(false)}
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-r from-indigo-700 to-purple-800 hover:from-indigo-800 hover:to-purple-900 flex items-center justify-center transition-all text-slate-200"
+                className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-colors text-slate-300"
                 title="Exit fullscreen"
               >
                 <i className="fas fa-compress-alt text-xs sm:text-sm"></i>
@@ -343,28 +352,7 @@ const Chatbot: React.FC = () => {
 
           {/* Fullscreen Chat Container */}
           <div className="flex h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)]">
-            {/* Left Sidebar - Quick Questions */}
-            {messages.length === 0 && (
-              <div className="hidden sm:block w-64 border-r border-slate-700/50 bg-slate-900/40 p-4">
-                <div className="mt-4">
-                  <h4 className="font-bold text-sm mb-3 text-slate-300">Quick Questions</h4>
-                  <div className="space-y-1.5">
-                    {quickQuestions.map((question, index) => (
-                      <button
-                        key={index}
-                        onClick={() => {
-                          setInput(question);
-                          setTimeout(() => handleSend(), 100);
-                        }}
-                        className="w-full text-left p-2.5 rounded-lg bg-slate-800/40 hover:bg-slate-700/60 border border-slate-700/50 text-sm transition-all text-slate-300 hover:text-slate-100"
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
+            
 
             {/* Main Chat Area */}
             <div className="flex-1 flex flex-col">
@@ -456,7 +444,7 @@ const Chatbot: React.FC = () => {
 
               {/* Fullscreen Input Area */}
               <div className="p-2 sm:p-4 border-t border-slate-700/50 bg-gradient-to-r from-slate-900/95 to-slate-950/95">
-                <div className="max-w-5xl mx-auto">
+                <div className="">
                   <div className="flex gap-2 sm:gap-3">
                   <div className="relative flex-1">
                     <textarea 
