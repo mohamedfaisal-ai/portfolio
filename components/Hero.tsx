@@ -5,7 +5,7 @@ const Hero: React.FC = () => {
   return (
     <section id="home" className="min-h-[80vh] flex flex-col justify-center items-start pt-20">
       <div className="max-w-4xl animate-fade-in">
-        <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-gradient">
+        <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 bg-gradient-to-r from-blue-700 via-purple-700 to-pink-700 bg-clip-text text-transparent animate-gradient">
           Hi, I'm Mohamed Faisal
         </h1>
         <p className="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl">

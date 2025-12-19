@@ -11,21 +11,55 @@ interface Message {
 const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    { 
-      text: "Hello! I'm Mohamed's AI assistant. Ask me", 
-      isUser: false,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const showToast = (message: string) => {
+    const toast = document.createElement("div");
+    toast.innerText = message;
+
+    toast.style.position = "fixed";
+    toast.style.bottom = "20px";
+    toast.style.left = "50%";
+    toast.style.transform = "translateX(-50%)";
+    toast.style.background = "#333";
+    toast.style.color = "#fff";
+    toast.style.padding = "8px 14px";
+    toast.style.borderRadius = "6px";
+    toast.style.fontSize = "14px";
+    toast.style.zIndex = "9999";
+    toast.style.opacity = "0";
+    toast.style.transition = "opacity 0.3s ease";
+
+    document.body.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.style.opacity = "1";
+    });
+
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => toast.remove(), 300);
+    }, 2000);
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    showToast("Copied to clipboard");
+  };
+
 
   const getCurrentTime = () => {
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
-
+  useEffect(() => {
+    const textarea = document.querySelector('textarea');
+    if (textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = textarea.scrollHeight + 'px';
+    }
+  }, [input]);
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -109,7 +143,7 @@ const Chatbot: React.FC = () => {
 
       {/* Regular Chat Window */}
       {isOpen && !isFullscreen && (
-        <div className="fixed bottom-24 right-6 z-[100] w-[350px] h-[450px] glass rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-slide-up border border-slate-700/50 backdrop-blur-xl">
+      <div className="fixed bottom-24 right-6 z-[100] w-[420px] h-[500px] glass rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-slide-up border border-slate-700/50 backdrop-blur-xl">
           {/* Header */}
           <div className="p-4 bg-gradient-to-r from-slate-800/90 to-slate-900/90 flex justify-between items-center border-b border-slate-600/50">
             <div className="flex items-center gap-3">
@@ -131,6 +165,7 @@ const Chatbot: React.FC = () => {
               >
                 <i className="fas fa-expand-alt text-xs"></i>
               </button>
+              
               <button 
                 onClick={() => setMessages([messages[0]])}
                 className="w-7 h-7 rounded-full bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-colors text-slate-300"
@@ -159,41 +194,44 @@ const Chatbot: React.FC = () => {
               </div>
             </div>
 
-            {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.isUser ? 'justify-end' : 'justify-start'} gap-2`}>
-                {!m.isUser && (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-r from-indigo-600/80 to-purple-600/80 flex items-center justify-center flex-shrink-0">
-                    <i className="fas fa-robot text-xs text-slate-100"></i>
-                  </div>
-                )}
-                
-                <div className={`flex flex-col ${m.isUser ? 'items-end' : 'items-start'} max-w-[80%]`}>
-                  <div 
-                    className={`px-3 py-2 rounded-xl text-sm ${
-                      m.isUser 
-                        ? 'bg-gradient-to-r from-indigo-700 to-indigo-800 text-slate-50 rounded-br-none' 
-                        : 'bg-gradient-to-r from-slate-800 to-slate-900 text-slate-100 rounded-bl-none border border-slate-700/50'
-                    }`}
-                  >
-                    {!m.isUser ? (
-                      <MarkdownResponse text={m.text} />
-                    ) : (
-                      <p className="leading-relaxed">{m.text}</p>
-                    )}
-                  </div>
-                  
-                  <div className="flex items-center gap-1 mt-0.5">
-                    <span className="text-xs text-slate-500">{m.timestamp}</span>
-                  </div>
-                </div>
+{messages.map((m, i) => (
+  <div key={i} className={`flex ${m.isUser ? 'justify-end' : 'justify-start'} gap-2`}>
+    {/* رسائل البوت تظهر من اليسار */}
+    
+    
+    <div className={`flex flex-col ${m.isUser ? 'items-end' : 'items-start'} ${!m.isUser ? 'w-full max-w-none' : 'max-w-[85%]'}`}>
+      <div 
+        className={`px-3 py-2 text-sm ${
+          m.isUser 
+            ? 'bg-gradient-to-r from-slate-800 to-slate-900 text-slate-100 rounded-xl rounded-br-none border border-slate-700/50' 
+            : 'text-slate-100'
+        } ${!m.isUser ? 'w-full pl-2 pr-2 pb-3 pt-2 border-t border-slate-700/20 bg-transparent' : ''}`}
+      >
+        {!m.isUser ? (
+          <MarkdownResponse text={m.text} />
+        ) : (
+          <p className="leading-relaxed">{m.text}</p>
+        )}
+                              {!m.isUser && (
+      <div className="flex items-center gap-4 px-0 mt-2">
+        <button 
+          onClick={() => copyToClipboard(m.text)}
+          className="text-xs text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2 bg-slate-800/40 px-3 py-1.5 rounded-lg border border-slate-700/50"
+        >
+          <i className="fas fa-copy"></i>
+        </button>
+      </div>
+    )}
+      </div>
+      
+      
+      
+    </div>
 
-                {m.isUser && (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-r from-slate-700 to-slate-800 flex items-center justify-center flex-shrink-0">
-                    <i className="fas fa-user text-xs text-slate-200"></i>
-                  </div>
-                )}
-              </div>
-            ))}
+    {/* رسائل المستخدم تظهر من اليمين مع الأيقونة */}
+    
+  </div>
+))}
             
             {/* Loading Indicator */}
             {isLoading && (
@@ -202,7 +240,7 @@ const Chatbot: React.FC = () => {
                   <i className="fas fa-robot text-xs text-slate-100"></i>
                 </div>
                 <div className="flex flex-col">
-                  <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-2 rounded-xl rounded-bl-none border border-slate-700/50">
+                  <div className="p-2">
                     <div className="flex items-center gap-1">
                       <div className="w-1.5 h-1.5 bg-indigo-400/80 rounded-full animate-pulse"></div>
                       <div className="w-1.5 h-1.5 bg-purple-400/80 rounded-full animate-pulse animation-delay-200"></div>
@@ -217,7 +255,7 @@ const Chatbot: React.FC = () => {
             {messages.length === 1 && (
               <div className="mt-4">
                 <p className="text-xs text-slate-500 mb-2 text-center">Try asking:</p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {quickQuestions.slice(0, 4).map((question, index) => (
                     <button
                       key={index}
@@ -239,14 +277,19 @@ const Chatbot: React.FC = () => {
           <div className="p-3 border-t border-slate-700/50 bg-gradient-to-r from-slate-900/95 to-slate-950/95">
             <div className="flex gap-2">
               <div className="relative flex-grow">
-                <input 
-                  type="text" 
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder="Type your message..."
-                  className="w-full bg-slate-800/50 border border-slate-600/50 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50 text-sm placeholder:text-slate-500/60 backdrop-blur-sm text-slate-200"
-                />
+                <textarea 
+  value={input}
+  onChange={(e) => setInput(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  }}
+  placeholder="Type your message..."
+  className="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50 text-sm placeholder:text-slate-500/60 backdrop-blur-sm text-slate-200 resize-none min-h-[44px] max-h-[120px] leading-relaxed"
+  rows={1}
+/>
               </div>
               <button 
                 onClick={handleSend}
@@ -328,40 +371,55 @@ const Chatbot: React.FC = () => {
                 ref={scrollRef} 
                 className="flex-1 overflow-y-auto scroll-smooth bg-gradient-to-b from-slate-900/30 to-slate-950/40 p-5 space-y-3"
               >
-                {messages.map((m, i) => (
-                  <div key={i} className={`flex ${m.isUser ? 'justify-end' : 'justify-start'} gap-3`}>
-                    {!m.isUser && (
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-600/80 to-purple-600/80 flex items-center justify-center flex-shrink-0 mt-1">
-                        <i className="fas fa-robot text-sm text-slate-100"></i>
-                      </div>
-                    )}
-                    
-                    <div className={`flex flex-col ${m.isUser ? 'items-end' : 'items-start'} max-w-[70%]`}>
-                      <div 
-                        className={`px-4 py-2.5 rounded-xl text-sm ${
-                          m.isUser 
-                            ? 'bg-gradient-to-r from-indigo-700 to-indigo-800 text-slate-50 rounded-br-none' 
-                            : 'bg-gradient-to-r from-slate-800 to-slate-900 text-slate-100 rounded-bl-none border border-slate-700/50'
-                        }`}
-                      >
-                        <p className="leading-relaxed">{m.text}</p>
-                      </div>
-                      
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <span className="text-xs text-slate-500">{m.timestamp}</span>
-                        {m.isUser && (
-                          <i className="fas fa-check text-emerald-500 text-xs"></i>
-                        )}
-                      </div>
-                    </div>
+{messages.map((m, i) => (
+  <div key={i} className={`flex ${m.isUser ? 'justify-end' : 'justify-start'} gap-3`}>
+    {!m.isUser && (
+      <div className="pl-0 mt-0 flex items-center gap-0 opacity-0 hover:opacity-100 transition-opacity">
+        <button className="text-l text-slate-400 hover:text-slate-300 p-1.5">
+          <i className="fas fa-copy"></i>
+        </button>
+      </div>
+    )}
+    
+    <div className={`flex flex-col ${m.isUser ? 'items-end' : 'items-start'} ${!m.isUser ? 'w-full max-w-none' : 'max-w-[70%]'}`}>
+      {/* Message bubble */}
+      <div 
+        className={`px-4 py-2.5 rounded-xl text-sm ${
+          m.isUser 
+            ? 'bg-gradient-to-r from-slate-800 to-slate-900 text-slate-100 rounded-br-none border border-slate-700/50' 
+            : 'text-slate-100'
+        } ${!m.isUser ? 'w-full px-6 py-4 border-t border-slate-700/30 bg-transparent' : ''}`}
+      >
+        {!m.isUser ? (
+          <MarkdownResponse text={m.text} />
+        ) : (
+          <p className="leading-relaxed">{m.text}</p>
+        )}
+      </div>
 
-                    {m.isUser && (
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-slate-700 to-slate-800 flex items-center justify-center flex-shrink-0 mt-1">
-                        <i className="fas fa-user text-sm text-slate-200"></i>
-                      </div>
-                    )}
-                  </div>
-                ))}
+      {/* Copy button for chatbot only */}
+      {!m.isUser && (
+        <div className="flex items-center gap-4 px-6 mt-0">
+          <button 
+            onClick={() => copyToClipboard(m.text)}
+            className="text-xs text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2 bg-slate-800/40 px-2 py-1.5 rounded-lg border border-slate-700/50"
+          >
+            <i className="fas fa-copy"></i>
+          </button>
+        </div>
+      )}
+
+      {/* Timestamp & check only for user */}
+      {m.isUser && (
+        <div className="flex items-center gap-1.5 mt-3 mb-4">
+          <span className="text-xs text-slate-500">{m.timestamp}</span>
+          <i className="fas fa-check text-emerald-500 text-xs"></i>
+        </div>
+      )}
+    </div>
+  </div>
+))}
+
                 
                 {/* Loading Indicator */}
                 {isLoading && (
@@ -387,14 +445,19 @@ const Chatbot: React.FC = () => {
                 <div className="max-w-5xl mx-auto">
                   <div className="flex gap-3">
                     <div className="relative flex-1">
-                      <input 
-                        type="text" 
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                        placeholder="Type your message..."
-                        className="w-full bg-slate-800/40 border border-slate-600/50 rounded-lg px-4 py-2.5 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 text-sm placeholder:text-slate-500/60 text-slate-200"
-                      />
+                    <textarea 
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          handleSend();
+                        }
+                      }}
+                      placeholder="Type your message..."
+                      className="w-full bg-slate-800/50 border border-slate-600/50 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50 text-sm placeholder:text-slate-500/60 backdrop-blur-sm text-slate-200 resize-none min-h-[40px] max-h-[120px]"
+                      rows={1}
+                    />
                     </div>
                     <button 
                       onClick={handleSend}

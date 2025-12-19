@@ -8,24 +8,24 @@ const SkillCard: React.FC<{
 }> = ({ title, icon, skills, index }) => {
   
   const gradientColors = [
-    'linear-gradient(135deg, #1F8ACB, #0D6EFD)', // Codeforces blue
-    'linear-gradient(135deg, #FFA116, #F59E0B)', // LeetCode orange
-    'linear-gradient(135deg, #EC4899, #DB2777)', // GitHub pink
-    'linear-gradient(135deg, #10B981, #059669)'  // Green for soft skills
+    'linear-gradient(135deg, #055688ff, #032a69ff)', // Codeforces blue
+    'linear-gradient(135deg, #80510aff, #6c4605ff)', // LeetCode orange
+    'linear-gradient(135deg, #71073cff, #62042eff)', // GitHub pink
+    'linear-gradient(135deg, #057651ff, #04533aff)'  // Green for soft skills
   ];
 
   const bgColors = [
-    'rgba(31, 138, 203, 0.1)',
+    'rgba(18, 102, 154, 0.1)',
     'rgba(255, 161, 22, 0.1)',
     'rgba(236, 72, 153, 0.1)',
     'rgba(16, 185, 129, 0.1)'
   ];
 
   const textColors = [
-    '#1F8ACB',
-    '#FFA116',
-    '#EC4899',
-    '#10B981'
+    '#1f89cbba',
+    '#ffa216b5',
+    '#ec489aa2',
+    '#10b9819d'
   ];
 
   const currentColor = textColors[index % textColors.length];
@@ -80,12 +80,12 @@ const SkillCard: React.FC<{
               </span>
               <span className="text-slate-300 font-medium">{skill}</span>
               {index === 0 && idx === 0 && ( // Python - highlight
-                <span className="ml-auto text-xs px-2 py-1 rounded-md bg-green-500/20 text-green-400 font-bold">
+                <span className="ml-auto text-xs px-2 py-1 rounded-md bg-green-600/20 text-green-500 font-bold">
                   Advanced
                 </span>
               )}
               {index === 0 && idx === 1 && ( // C++ - highlight
-                <span className="ml-auto text-xs px-2 py-1 rounded-md bg-blue-500/20 text-blue-400 font-bold">
+                <span className="ml-auto text-xs px-2 py-1 rounded-md bg-blue-600/20 text-blue-500 font-bold">
                   Advanced
                 </span>
               )}
@@ -181,7 +181,7 @@ const Skills: React.FC = () => {
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold mb-12 relative inline-block">
           Technical Skills
-          <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
+          <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-600 rounded-full"></span>
         </h2>
         
         <div className="stats-header text-center mb-10">

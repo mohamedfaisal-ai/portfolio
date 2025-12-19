@@ -4,6 +4,8 @@ import { Certificate } from '../types';
 const Certifications: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
 
+
+
   const certificates: Certificate[] = [
     {
       id: '1',
@@ -11,17 +13,21 @@ const Certifications: React.FC = () => {
       provider: 'IBM',
       duration: '17 Hours',
       date: '07/2025',
-      skills: ['Scikit-learn', 'Regression', 'Clustering'],
+      skills: ['Intro to ML', 'Scikit-learn', 'Supervised Learning', 'Unsupervised Learning', 'Evaluating & Validating'],
       pdfUrl: '/machine-learning-python-certificate.pdf',
       icon: 'fas fa-brain'
     },
     {
+
+
+
+
       id: '2',
       title: 'Neural Networks & Deep Learning',
       provider: 'DeepLearning.ai',
       duration: '22 Hours',
       date: '09/2025',
-      skills: ['Tensors', 'Backpropagation', 'Optimizers'],
+      skills: ['Intro to DL', 'Neural Networks Basics', 'Shallow NNs', 'Deep NNs'],
       pdfUrl: '/neural-networks-certificate.pdf',
       icon: 'fas fa-network-wired'
     },
@@ -65,7 +71,7 @@ const Certifications: React.FC = () => {
             </div>
             <div className="flex flex-wrap gap-2 mb-8">
               {cert.skills.map(s => (
-                <span key={s} className="px-2 py-1 rounded bg-blue-500/10 text-blue-300 text-[10px] font-semibold border border-blue-500/20">
+                <span key={s} className="px-2 py-1 rounded bg-blue-800/10 text-blue-500 text-[10px] font-semibold border border-blue-500/20">
                   {s}
                 </span>
               ))}
@@ -75,7 +81,7 @@ const Certifications: React.FC = () => {
                 href={cert.pdfUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex-1 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold text-center hover:shadow-lg hover:shadow-blue-500/20 transition-all"
+                className="flex-1 py-2 rounded-lg bg-gradient-to-r from-blue-900 to-purple-900 text-white text-sm font-bold text-center hover:shadow-lg hover:shadow-blue-800/5 transition-all"
               >
                 View
               </a>

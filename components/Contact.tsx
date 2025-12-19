@@ -107,7 +107,7 @@ const Contact: React.FC = () => {
             <div className="mx-10">
               <button 
                 type="submit" 
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-900 via-indigo-900 to-gray-800 text-white font-bold hover:shadow-2xl hover:shadow-indigo-900/50 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+                className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-900 to-purple-900 to-gray-800 text-white font-bold hover:shadow-2xl hover:shadow-indigo-900/50 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
               >
                 <div className="relative z-10 flex items-center justify-center gap-3">
                   <i className="fas fa-paper-plane group-hover:rotate-12 transition-transform"></i>

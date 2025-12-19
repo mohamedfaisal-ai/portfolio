@@ -33,17 +33,274 @@
             background-size: 200% 200%;
             animation: gradient-flow 8s ease infinite;
         }
+
+
+
+        /* تنسيقات Markdown */
+        .markdown-response {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.7;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+
+        .markdown-response h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-top: 1.8em;
+            margin-bottom: 0.8em;
+            padding-bottom: 0.5em;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .markdown-response h2 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-top: 1.6em;
+            margin-bottom: 0.7em;
+        }
+
+        .markdown-response h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-top: 1.4em;
+            margin-bottom: 0.6em;
+        }
+
+        .markdown-response h4 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-top: 1.2em;
+            margin-bottom: 0.5em;
+        }
+
+        .markdown-response p {
+            margin-bottom: 1.2em;
+            line-height: 1.7;
+        }
+
+        .markdown-response ul {
+            margin-left: 1.8em;
+            margin-bottom: 1.2em;
+        }
+
+        .markdown-response ul li {
+            margin-bottom: 0.6em;
+            position: relative;
+        }
+
+        .markdown-response ul li::marker {
+            color: #6366f1;
+        }
+
+        .markdown-response ol {
+            margin-left: 1.8em;
+            margin-bottom: 1.2em;
+        }
+
+        .markdown-response ol li {
+            margin-bottom: 0.6em;
+        }
+
+        .markdown-response code:not(pre code) {
+            background-color: rgba(30, 41, 59, 0.8);
+            color: #fbbf24;
+            padding: 0.2em 0.5em;
+            border-radius: 0.3em;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9em;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .markdown-response pre {
+            border-radius: 0.5em;
+            overflow: hidden;
+            margin: 1.5em 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            background-color: #0a1120 !important;
+            border: 1px solid rgba(71, 85, 105, 0.4);
+        }
+
+        .markdown-response pre code {
+            display: block;
+            padding: 1.25rem !important;
+            background-color: #0a1120 !important;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* الكود inline */
+        .markdown-response :not(pre) > code {
+            background-color: #1e293b !important;
+            color: #fbbf24 !important;
+            padding: 0.25em 0.5em !important;
+            border-radius: 0.25em;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9em;
+            border: 1px solid #334155;
+        }
+
+        /* تخصيص ألوان syntax highlighter */
+        .react-syntax-highlighter-line-number {
+            color: #64748b !important;
+            background-color: #0d1424 !important;
+        }
+
+        /* تحسين بادنج أرقام الأسطر */
+        .react-syntax-highlighter-line-number {
+            padding-right: 1em !important;
+        }
+
+        /* تحسينات إضافية للكود */
+        code[class*="language-"],
+        pre[class*="language-"] {
+            text-shadow: none !important;
+            background: #0a1120 !important;
+        }
+
+        /* تحسين ظهور الأسطر */
+        .react-syntax-highlighter-line {
+            padding-left: 0.5em !important;
+        }
+
+        /* زر النسخ */
+        .markdown-response button[title="Copy code"] {
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            background-color: rgba(30, 41, 59, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .markdown-response button[title="Copy code"]:hover {
+            background-color: rgba(30, 41, 59, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* تنسيقات خاصة لأنواع الكود المختلفة */
+        .token.keyword { color: #ff79c6 !important; }
+        .token.string { color: #f1fa8c !important; }
+        .token.comment { color: #6272a4 !important; }
+        .token.function { color: #50fa7b !important; }
+        .token.number { color: #bd93f9 !important; }
+        .token.operator { color: #ff79c6 !important; }
+        .token.punctuation { color: #f8f8f2 !important; }
+        .token.class-name { color: #8be9fd !important; }
+
+        .markdown-response blockquote {
+            border-left: 4px solid #6366f1;
+            padding-left: 1.5em;
+            margin: 1.5em 0;
+            color: #94a3b8;
+            font-style: italic;
+            background-color: rgba(30, 41, 59, 0.3);
+            padding: 1em 1.5em;
+            border-radius: 0 0.5em 0.5em 0;
+        }
+
+        .markdown-response hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+            margin: 2em 0;
+        }
+
+        /* تأثيرات تفاعلية */
+        .markdown-response a:hover {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+        }
+        .markdown-response.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.markdown-response.rtl h1,
+.markdown-response.rtl h2,
+.markdown-response.rtl h3,
+.markdown-response.rtl h4 {
+  text-align: right;
+}
+
+.markdown-response.rtl ul {
+  margin-left: 0;
+  margin-right: 1.8em;
+}
+
+.markdown-response.rtl ol {
+  margin-left: 0;
+  margin-right: 1.8em;
+}
+
+.markdown-response.rtl blockquote {
+  border-left: none;
+  border-right: 4px solid #6366f1;
+  padding-left: 0;
+  padding-right: 1.5em;
+}
+
+.markdown-response.rtl th {
+  text-align: right;
+}
+
+.markdown-response.rtl td {
+  text-align: right;
+}
+/* تنسيقات خاصة للروابط في الردود */
+.markdown-response a {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  color: #3b82f6 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  padding: 4px 12px !important;
+  border-radius: 6px !important;
+  margin: 4px 4px 4px 0 !important;
+}
+
+.markdown-response a:hover {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* ربط متعدد في سطر واحد */
+.markdown-response .link-group {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+
     </style>
 <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+    "react": "https://esm.sh/react@19",
+    "react-dom": "https://esm.sh/react-dom@19",
+    "react-dom/client": "https://esm.sh/react-dom@19/client",
+    "react/jsx-runtime": "https://esm.sh/react@19/jsx-runtime",
+    "react-markdown": "https://esm.sh/react-markdown@10",
+    "remark-gfm": "https://esm.sh/remark-gfm@14",
+    "react-syntax-highlighter": "https://esm.sh/react-syntax-highlighter@15",
+    "react-syntax-highlighter/dist/esm/styles/prism": "https://esm.sh/react-syntax-highlighter@15/esm/styles/prism",
+    "@google/genai": "https://esm.sh/@google/genai@1"
   }
 }
 </script>
+
+
+
+
 <link rel="stylesheet" href="/index.css">
 </head>
 <body>

@@ -172,30 +172,42 @@ const Achievements: React.FC = () => {
   }, []);
 
   return (
-    <section id="achievements" className="scroll-mt-24 pt-[0rem] pb-[12rem] relative">
+    <section id="achievements" className="scroll-mt-24 pt-[0rem] pb-[8rem] md:pb-[12rem] px-4 md:px-0 relative">
       <style jsx>{`
         #achievements {
           position: relative;
         }
         
-        
         .achievements-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-          gap: 2rem;
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
           margin-top: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+          .achievements-grid {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+          }
         }
         
         .achievement-card {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: 2rem;
+          padding: 1.5rem;
           border-radius: 16px;
           transition: all 0.3s ease;
           position: relative;
           overflow: hidden;
           height: 100%;
+        }
+        
+        @media (min-width: 768px) {
+          .achievement-card {
+            padding: 2rem;
+          }
         }
         
         .achievement-card::before {
@@ -221,8 +233,8 @@ const Achievements: React.FC = () => {
         
         .achievement-featured {
           border: 2px solid transparent;
-          background: linear-gradient(var(--glass, rgba(15, 23, 42, 0.7)), var(--glass, rgba(15, 23, 42, 0.7))), 
-                      linear-gradient(135deg, var(--primary, #3b82f6), var(--secondary, #8b5cf6));
+          background: linear-gradient(var(--glass, rgba(4, 11, 27, 0.7)), var(--glass, rgba(2, 8, 23, 0.7))), 
+                      linear-gradient(135deg, var(--primary, #144ca797), var(--secondary, #451f9bca));
           background-origin: border-box;
           background-clip: padding-box, border-box;
         }
@@ -305,38 +317,10 @@ const Achievements: React.FC = () => {
           font-size: 0.9rem;
           color: rgba(255, 255, 255, 0.7);
         }
-        
-        @media (max-width: 768px) {
-          .achievements-grid {
-            grid-template-columns: 1fr;
-          }
-          
-          .stats-grid {
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            align-items: stretch;
-          }
-          
-          .achievement-card {
-            padding: 1.5rem;
-          }
-        }
-        
-        @media (max-width: 480px) {
-          .achievement-card {
-            padding: 1rem;
-          }
-          
-          .achievement-header {
-            flex-direction: column;
-            gap: 1rem;
-            align-items: flex-start;
-          }
-        }
       `}</style>
 
       <div className="achievements-container">
-        <h2 className="text-4xl font-bold mb-12 relative inline-block">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 relative inline-block">
           Achievements
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>
@@ -344,69 +328,69 @@ const Achievements: React.FC = () => {
         {/* Achievement Stats Section */}
         <div 
           ref={statsSectionRef}
-          className="achievement-stats glass mb-12"
+          className="achievement-stats glass mb-8 md:mb-12 p-4 md:p-8"
           style={{
-            padding: '2rem',
             borderRadius: '18px',
             background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9))',
             border: '1px solid rgba(59, 130, 246, 0.15)'
           }}
         >
-          <div className="stats-header text-center mb-10">
-            <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+          <div className="stats-header text-center mb-6 md:mb-10">
+            <h3 className="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
               Technical Skills Overview
             </h3>
           </div>
           
-          <div className="stats-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="stats-grid grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-3">
             {/* Codeforces Card */}
             <div className="stat-card" style={{
               background: 'rgba(15, 23, 42, 0.6)',
-              padding: '1.8rem',
+              padding: '1.5rem',
               borderRadius: '14px',
               border: '1px solid rgba(31, 138, 203, 0.2)',
               transition: 'all 0.3s ease'
             }}>
-              <div className="card-header flex items-center gap-4 mb-6">
+              <div className="card-header flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
                 <div style={{
-                  width: '50px',
-                  height: '50px',
-                  background: 'linear-gradient(135deg, #1F8ACB, #0D6EFD)',
+                  width: '45px',
+                  height: '45px',
+                  background: 'linear-gradient(135deg, #055688ff, #032a69ff)',
                   borderRadius: '12px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
-                  <i className="fas fa-chart-line text-white text-xl"></i>
+                  <i className="fas fa-chart-line text-white text-lg md:text-xl"></i>
                 </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">Codeforces</h4>
-                  <p className="text-sm opacity-70 text-blue-400">Competitive Programming</p>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-lg md:text-xl font-semibold mb-1 truncate">Codeforces</h4>
+                  <p className="text-xs md:text-sm opacity-70 text-blue-600 truncate">Competitive Programming</p>
                 </div>
               </div>
               
-              <div className="main-stat text-center mb-6">
+              <div className="main-stat text-center mb-4 md:mb-6">
                 <div className="stat-number" data-target="913" style={{
-                  fontSize: '2.8rem',
+                  fontSize: '2.2rem',
                   fontWeight: '800',
                   color: '#1F8ACB',
-                  marginBottom: '0.5rem'
+                  marginBottom: '0.5rem',
+                  minWidth: '3ch'
                 }}>0</div>
-                <div className="stat-label text-lg opacity-90">Contest Rating</div>
+                <div className="stat-label text-base md:text-lg opacity-90">Contest Rating</div>
               </div>
               
-              <div className="stat-details mb-6">
-                <div className="flex justify-between mb-3">
-                  <span className="opacity-70">Progress Level:</span>
-                  <span className="text-yellow-400 font-semibold">Newbie</span>
+              <div className="stat-details mb-4 md:mb-6 text-sm">
+                <div className="flex justify-between mb-2 md:mb-3">
+                  <span className="opacity-70 text-xs md:text-sm">Progress Level:</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">Newbie</span>
                 </div>
-                <div className="flex justify-between mb-3">
-                  <span className="opacity-70">Contests Participated:</span>
-                  <span className="text-green-400 font-semibold">3</span>
+                <div className="flex justify-between mb-2 md:mb-3">
+                  <span className="opacity-70 text-xs md:text-sm">Contests Participated:</span>
+                  <span className="text-green-400 font-semibold text-xs md:text-sm">3</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="opacity-70">Problems Solved:</span>
-                  <span className="text-blue-400 font-semibold">63</span>
+                  <span className="opacity-70 text-xs md:text-sm">Problems Solved:</span>
+                  <span className="text-blue-400 font-semibold text-xs md:text-sm">63</span>
                 </div>
               </div>
               
@@ -414,7 +398,7 @@ const Achievements: React.FC = () => {
                 href="https://codeforces.com/profile/mohamedfaisal1" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="profile-link flex items-center justify-center gap-2 py-3 px-4 rounded-lg transition-all"
+                className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
                 style={{
                   background: 'rgba(31, 138, 203, 0.1)',
                   border: '1px solid rgba(31, 138, 203, 0.3)',
@@ -423,7 +407,7 @@ const Achievements: React.FC = () => {
                   fontWeight: '600'
                 }}
               >
-                <i className="fas fa-external-link-alt"></i>
+                <i className="fas fa-external-link-alt text-xs md:text-sm"></i>
                 Verify Profile
               </a>
             </div>
@@ -431,53 +415,53 @@ const Achievements: React.FC = () => {
             {/* LeetCode Card */}
             <div className="stat-card" style={{
               background: 'rgba(15, 23, 42, 0.6)',
-              padding: '1.8rem',
+              padding: '1.5rem',
               borderRadius: '14px',
               border: '1px solid rgba(255, 161, 22, 0.2)',
               transition: 'all 0.3s ease'
             }}>
-              <div className="card-header flex items-center gap-4 mb-6">
+              <div className="card-header flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
                 <div style={{
-                  width: '50px',
-                  height: '50px',
-                  background: 'linear-gradient(135deg, #FFA116, #F59E0B)',
+                  width: '45px',
+                  height: '45px',
+                  background: 'linear-gradient(135deg, #80510aff, #6c4605ff)',
                   borderRadius: '12px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
-                  <i className="fas fa-code text-white text-xl"></i>
+                  <i className="fas fa-code text-white text-lg md:text-xl"></i>
                 </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">LeetCode</h4>
-                  <p className="text-sm opacity-70 text-yellow-400">Active Problem Solver</p>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-lg md:text-xl font-semibold mb-1 truncate">LeetCode</h4>
+                  <p className="text-xs md:text-sm opacity-70 text-yellow-600 truncate">Active Problem Solver</p>
                 </div>
               </div>
               
-              <div className="main-stat text-center mb-6">
+              <div className="main-stat text-center mb-4 md:mb-6">
                 <div className="stat-number" data-target="8" style={{
-                  fontSize: '2.8rem',
+                  fontSize: '2.2rem',
                   fontWeight: '800',
-                  color: '#FFA116',
+                  color: '#ffa216b5',
                   marginBottom: '0.5rem',
-                  minWidth: '3ch',     // <--- ده مهم عشان مساحة الرقم ثابتة
+                  minWidth: '3ch',
                   textAlign: 'center'
                 }}>0</div>
-                <div className="stat-label text-lg opacity-90">Problems Solved</div>
+                <div className="stat-label text-base md:text-lg opacity-90">Problems Solved</div>
               </div>
               
-              <div className="difficulty-breakdown mb-6">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-teal-400">Easy</span>
-                  <span className="text-teal-400 font-semibold">5</span>
+              <div className="difficulty-breakdown mb-4 md:mb-6 text-sm">
+                <div className="flex justify-between items-center mb-2 md:mb-3">
+                  <span className="text-teal-400 text-xs md:text-sm">Easy</span>
+                  <span className="text-teal-400 font-semibold text-xs md:text-sm">5</span>
                 </div>
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-yellow-400">Medium</span>
-                  <span className="text-yellow-400 font-semibold">2</span>
+                <div className="flex justify-between items-center mb-2 md:mb-3">
+                  <span className="text-yellow-400 text-xs md:text-sm">Medium</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">2</span>
                 </div>
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-red-400">Hard</span>
-                  <span className="text-red-400 font-semibold">1</span>
+                <div className="flex justify-between items-center mb-2 md:mb-3">
+                  <span className="text-red-400 text-xs md:text-sm">Hard</span>
+                  <span className="text-red-400 font-semibold text-xs md:text-sm">1</span>
                 </div>
               </div>
               
@@ -485,16 +469,16 @@ const Achievements: React.FC = () => {
                 href="https://leetcode.com/u/mohamedfaisal06/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="profile-link flex items-center justify-center gap-2 py-3 px-4 rounded-lg transition-all"
+                className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
                 style={{
                   background: 'rgba(255, 161, 22, 0.1)',
                   border: '1px solid rgba(255, 161, 22, 0.3)',
-                  color: '#FFA116',
+                  color: '#ffa216b8',
                   textDecoration: 'none',
                   fontWeight: '600'
                 }}
               >
-                <i className="fas fa-external-link-alt"></i>
+                <i className="fas fa-external-link-alt text-xs md:text-sm"></i>
                 Verify Profile
               </a>
             </div>
@@ -502,48 +486,48 @@ const Achievements: React.FC = () => {
             {/* GitHub Card */}
             <div className="stat-card" style={{
               background: 'rgba(15, 23, 42, 0.6)',
-              padding: '1.8rem',
+              padding: '1.5rem',
               borderRadius: '14px',
               border: '1px solid rgba(236, 72, 153, 0.2)',
               transition: 'all 0.3s ease'
             }}>
-              <div className="card-header flex items-center gap-4 mb-6">
+              <div className="card-header flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
                 <div style={{
-                  width: '50px',
-                  height: '50px',
-                  background: 'linear-gradient(135deg, #EC4899, #DB2777)',
+                  width: '45px',
+                  height: '45px',
+                  background: 'linear-gradient(135deg, #71073cff, #62042eff)',
                   borderRadius: '12px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
-                  <i className="fab fa-github text-white text-xl"></i>
+                  <i className="fab fa-github text-white text-lg md:text-xl"></i>
                 </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">GitHub</h4>
-                  <p className="text-sm opacity-70 text-pink-400">Active Contributor</p>
-                </div>
-              </div>
-              
-              <div className="stats-grid-mini grid grid-cols-2 gap-4 mb-6">
-                <div className="text-center p-4 rounded-lg" style={{ background: 'rgba(139, 92, 246, 0.1)' }}>
-                  <div className="text-2xl font-bold text-purple-400 mb-1">105</div>
-                  <div className="text-sm opacity-80">Total Commits</div>
-                </div>
-                <div className="text-center p-4 rounded-lg" style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
-                  <div className="text-2xl font-bold text-green-400 mb-1">7</div>
-                  <div className="text-sm opacity-80">Repositories</div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-lg md:text-xl font-semibold mb-1 truncate">GitHub</h4>
+                  <p className="text-xs md:text-sm opacity-70 text-pink-400 truncate">Active Contributor</p>
                 </div>
               </div>
               
-              <div className="project-details mb-6">
-                <div className="flex justify-between mb-3">
-                  <span className="opacity-70">Primary Language:</span>
-                  <span className="text-blue-400 font-semibold">C++, Python, Java</span>
+              <div className="stats-grid-mini grid grid-cols-2 gap-3 md:gap-4 mb-4 md:mb-6">
+                <div className="text-center p-2 md:p-4 rounded-lg" style={{ background: 'rgba(139, 92, 246, 0.1)' }}>
+                  <div className="text-xl md:text-2xl font-bold text-purple-400 mb-1">105</div>
+                  <div className="text-xs md:text-sm opacity-80">Total Commits</div>
+                </div>
+                <div className="text-center p-2 md:p-4 rounded-lg" style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
+                  <div className="text-xl md:text-2xl font-bold text-green-400 mb-1">7</div>
+                  <div className="text-xs md:text-sm opacity-80">Repositories</div>
+                </div>
+              </div>
+              
+              <div className="project-details mb-4 md:mb-6 text-sm">
+                <div className="flex justify-between mb-2 md:mb-3">
+                  <span className="opacity-70 text-xs md:text-sm">Primary Language:</span>
+                  <span className="text-blue-400 font-semibold text-xs md:text-sm">C++, Python, Java</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="opacity-70">Project Types:</span>
-                  <span className="text-green-400 font-semibold">AI & Android Apps</span>
+                  <span className="opacity-70 text-xs md:text-sm">Project Types:</span>
+                  <span className="text-green-400 font-semibold text-xs md:text-sm">AI & Android Apps</span>
                 </div>
               </div>
               
@@ -551,16 +535,16 @@ const Achievements: React.FC = () => {
                 href="https://github.com/mohamed-faisal-salem" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="profile-link flex items-center justify-center gap-2 py-3 px-4 rounded-lg transition-all"
+                className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
                 style={{
                   background: 'rgba(236, 72, 153, 0.1)',
                   border: '1px solid rgba(236, 72, 153, 0.3)',
-                  color: '#EC4899',
+                  color: '#ec489ab8',
                   textDecoration: 'none',
                   fontWeight: '600'
                 }}
               >
-                <i className="fas fa-external-link-alt"></i>
+                <i className="fas fa-external-link-alt text-xs md:text-sm"></i>
                 View Portfolio
               </a>
             </div>
@@ -568,123 +552,123 @@ const Achievements: React.FC = () => {
         </div>
         
         {/* Detailed Achievement Cards */}
-        <div className="achievements-grid mt-8">
+        <div className="achievements-grid">
           {/* House Prices Achievement */}
           <div className="achievement-card glass achievement-featured">
-            <div className="achievement-header flex justify-between items-center mb-6">
-              <div className="achievement-badge px-4 py-2 rounded-full text-white font-semibold text-sm"
-                style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}>
-                <i className="fas fa-crown mr-2"></i>Top 4%
+            <div className="achievement-header flex justify-between items-start mb-4 md:mb-6">
+              <div className="achievement-badge px-3 py-1.5 md:px-4 md:py-2 rounded-full text-white font-semibold text-xs md:text-sm"
+                style={{ background: 'linear-gradient(135deg, #b57506ff, #b36104ff)' }}>
+                <i className="fas fa-crown mr-1 md:mr-2"></i>Top 4%
               </div>
-              <div className="achievement-platform flex items-center gap-2 text-blue-300">
-                <i className="fab fa-kaggle"></i>
+              <div className="achievement-platform flex items-center gap-1 md:gap-2 text-blue-300 text-xs md:text-sm">
+                <i className="fab fa-kaggle text-xs md:text-sm"></i>
                 <span>Kaggle</span>
               </div>
             </div>
             
-            <div className="achievement-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6"
-              style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}>
-              <i className="fas fa-home text-white text-2xl"></i>
+            <div className="achievement-icon w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center mb-4 md:mb-6"
+              style={{ background: 'linear-gradient(135deg, #ce8405ff, #b86506ff)' }}>
+              <i className="fas fa-home text-white text-xl md:text-2xl"></i>
             </div>
             
-            <h3 className="achievement-title text-2xl font-semibold mb-4 text-white">
+            <h3 className="achievement-title text-xl md:text-2xl font-semibold mb-3 md:mb-4 text-white">
               House Prices Competition
             </h3>
             
-            <p className="achievement-description opacity-90 mb-6 leading-relaxed">
+            <p className="achievement-description opacity-90 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
               Ranked in the <strong>top 4% globally</strong> in Kaggle's House Prices competition. 
               Applied advanced regression techniques and feature engineering to predict 
               residential home prices with high accuracy.
             </p>
             
-            <div className="achievement-skills mb-6">
-              <div className="skill-tags flex flex-wrap gap-2">
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
-                  style={{ background: 'rgba(245, 158, 11, 0.2)', color: '#f59e0b' }}>
+            <div className="achievement-skills mb-4 md:mb-6">
+              <div className="skill-tags flex flex-wrap gap-1.5 md:gap-2">
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
+                  style={{ background: 'rgba(245, 159, 11, 0.1)', color: '#f59f0bc3' }}>
                   Regression
                 </span>
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
-                  style={{ background: 'rgba(59, 130, 246, 0.2)', color: '#3b82f6' }}>
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
+                  style={{ background: 'rgba(59, 131, 246, 0.1)', color: '#3b83f6c7' }}>
                   Feature Engineering
                 </span>
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
-                  style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
+                  style={{ background: 'rgba(16, 185, 129, 0.11)', color: '#10b981c8' }}>
                   Data Analysis
                 </span>
               </div>
             </div>
             
-            <div className="achievement-footer flex justify-between items-center">
-              <div className="achievement-date text-gray-400 text-sm">
-                <i className="far fa-calendar mr-2"></i>2025
+            <div className="achievement-footer flex justify-between items-center text-sm md:text-base">
+              <div className="achievement-date text-gray-400 text-xs md:text-sm">
+                <i className="far fa-calendar mr-1 md:mr-2 text-xs md:text-sm"></i>2025
               </div>
               <a 
                 href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="achievement-link text-blue-300 hover:text-blue-200 no-underline flex items-center gap-2 font-medium transition-colors"
+                className="achievement-link text-blue-300 hover:text-blue-200 no-underline flex items-center gap-1 md:gap-2 font-medium transition-colors"
               >
-                View Competition <i className="fas fa-arrow-right"></i>
+                View Competition <i className="fas fa-arrow-right text-xs md:text-sm"></i>
               </a>
             </div>
           </div>
 
           {/* Titanic Achievement */}
           <div className="achievement-card glass">
-            <div className="achievement-header flex justify-between items-center mb-6">
-              <div className="achievement-badge px-4 py-2 rounded-full text-white font-semibold text-sm"
-                style={{ background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)' }}>
-                <i className="fas fa-star mr-2"></i>Top 25%
+            <div className="achievement-header flex justify-between items-start mb-4 md:mb-6">
+              <div className="achievement-badge px-3 py-1.5 md:px-4 md:py-2 rounded-full text-white font-semibold text-xs md:text-sm"
+                style={{ background: 'linear-gradient(135deg, #8a5cf6bf, #7c3aedd1)' }}>
+                <i className="fas fa-star mr-1 md:mr-2"></i>Top 25%
               </div>
-              <div className="achievement-platform flex items-center gap-2 text-blue-300">
-                <i className="fab fa-kaggle"></i>
+              <div className="achievement-platform flex items-center gap-1 md:gap-2 text-blue-300 text-xs md:text-sm">
+                <i className="fab fa-kaggle text-xs md:text-sm"></i>
                 <span>Kaggle</span>
               </div>
             </div>
             
-            <div className="achievement-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6"
-              style={{ background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)' }}>
-              <i className="fas fa-ship text-white text-2xl"></i>
+            <div className="achievement-icon w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center mb-4 md:mb-6"
+              style={{ background: 'linear-gradient(135deg, #8a5cf6b6, #7c3aedc4)' }}>
+              <i className="fas fa-ship text-white text-xl md:text-2xl"></i>
             </div>
             
-            <h3 className="achievement-title text-2xl font-semibold mb-4 text-white">
+            <h3 className="achievement-title text-xl md:text-2xl font-semibold mb-3 md:mb-4 text-white">
               Titanic Competition
             </h3>
             
-            <p className="achievement-description opacity-90 mb-6 leading-relaxed">
+            <p className="achievement-description opacity-90 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
               Achieved <strong>top 25% global ranking</strong> in the Titanic ML competition. 
               Implemented classification algorithms to predict passenger survival with 
               precision and developed strong data preprocessing skills.
             </p>
             
-            <div className="achievement-skills mb-6">
-              <div className="skill-tags flex flex-wrap gap-2">
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
+            <div className="achievement-skills mb-4 md:mb-6">
+              <div className="skill-tags flex flex-wrap gap-1.5 md:gap-2">
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
                   style={{ background: 'rgba(139, 92, 246, 0.2)', color: '#8b5cf6' }}>
                   Classification
                 </span>
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
                   style={{ background: 'rgba(59, 130, 246, 0.2)', color: '#3b82f6' }}>
                   Data Preprocessing
                 </span>
-                <span className="skill-tag px-3 py-1 rounded-full text-sm"
+                <span className="skill-tag px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm"
                   style={{ background: 'rgba(236, 72, 153, 0.2)', color: '#ec4899' }}>
                   Machine Learning
                 </span>
               </div>
             </div>
             
-            <div className="achievement-footer flex justify-between items-center">
-              <div className="achievement-date text-gray-400 text-sm">
-                <i className="far fa-calendar mr-2"></i>2025
+            <div className="achievement-footer flex justify-between items-center text-sm md:text-base">
+              <div className="achievement-date text-gray-400 text-xs md:text-sm">
+                <i className="far fa-calendar mr-1 md:mr-2 text-xs md:text-sm"></i>2025
               </div>
               <a 
                 href="https://www.kaggle.com/competitions/titanic" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="achievement-link text-blue-300 hover:text-blue-200 no-underline flex items-center gap-2 font-medium transition-colors"
+                className="achievement-link text-blue-300 hover:text-blue-200 no-underline flex items-center gap-1 md:gap-2 font-medium transition-colors"
               >
-                View Competition <i className="fas fa-arrow-right"></i>
+                View Competition <i className="fas fa-arrow-right text-xs md:text-sm"></i>
               </a>
             </div>
           </div>

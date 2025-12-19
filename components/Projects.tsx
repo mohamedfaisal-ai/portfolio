@@ -44,7 +44,7 @@ const ProjectCard: React.FC<Project> = (project) => (
             href={project.link} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-center font-bold text-sm hover:shadow-lg hover:shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
+            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-900 to-purple-900 text-center font-bold text-sm hover:shadow-lg hover:shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
           >
             <i className="fas fa-external-link-alt"></i> Live Demo
           </a>
@@ -68,46 +68,42 @@ const Projects: React.FC = () => {
   const projects: Project[] = [
     {
       id: '1',
-      title: 'Telawat - Quran Recitation App',
-      description: 'A production-ready Android application featuring 200+ Quran reciters with online streaming and offline download capabilities. Implemented user following system, intelligent caching, and a polished Material Design UI.',
-      tags: ['Java', 'Android Studio', 'Firebase', 'Material Design', 'API Integration'],
+      title: 'Telawat',
+      description: 'A production-ready Android app with 200+ Quran reciters, supporting online streaming, offline downloads, intelligent caching, and a polished Material Design UI.',
+      tags: ['Java', 'Android Studio', 'Firebase', 'API Integration'],
       link: 'https://play.google.com/store/apps/details?id=com.aap.quraankareem',
       github: 'https://github.com/mohamed-faisal-salem/Telawat.git',
       icon: 'fas fa-mobile-alt',
-      gradient: 'linear-gradient(135deg, #10b981, #3b82f6)'
+      gradient: 'linear-gradient(135deg, #10b98199, #3b83f6a1)'
     },
     {
       id: '2',
       title: 'Baby Photoshop',
-      description: 'A comprehensive C++ image processing application implementing 12+ advanced filters including edge detection, blur, and merging. Features modular architecture, professional UI design, and robust file handling for multiple image formats.',
-      tags: ['C++', 'Object-Oriented Design', 'Image Processing', 'Git Collaboration', 'Algorithms'],
+      description: 'A comprehensive C++ image processing application with 12+ filters, modular architecture, a clean professional UI, and support for multiple image formats.',
+      tags: ['C++', 'OOP', 'Image Processing', 'Git Collaboration', 'Algorithms'],
       github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment1.git',
       icon: 'fas fa-image',
-      gradient: 'linear-gradient(135deg, #8b5cf6, #ec4899)'
+      gradient: 'linear-gradient(135deg, #8a5cf69d, #ec489aa1)'
     },
     {
       id: '3',
-      title: 'Tic-Tac-Toe Game Framework',
+      title: 'Tic-Tac-Toe Game',
       description: 'An extensible Tic-Tac-Toe game framework featuring 13 variants with computer opponents. Implemented the Minimax algorithm for intelligent AI moves.',
-      tags: ['C++', 'Artificial Intelligence', 'Game Development', 'Minimax Algorithm', 'Design Patterns'],
+      tags: ['C++', 'Game Development', 'Minimax Algorithm', 'OOP'],
       github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment3.git',
       icon: 'fas fa-gamepad',
-      gradient: 'linear-gradient(135deg, #3b82f6, #8b5cf6)'
+      gradient: 'linear-gradient(135deg, #3b83f6ae, #8a5cf6ad)'
     },
     {
       id: '4',
       title: 'Audio Player',
       description: 'A feature-rich audio player built with JUCE framework. Includes playlist management, real-time waveform visualization, A-B looping, and audio effects processing. Demonstrates advanced OOP principles and professional UI/UX design.',
-      tags: ['C++', 'JUCE Framework', 'Audio Processing', 'GUI Development', 'Multithreading'],
+      tags: ['C++', 'JUCE Framework', 'Audio Processing', 'GUI Development', 'OOP'],
       github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment2.git',
       icon: 'fas fa-music',
-      gradient: 'linear-gradient(135deg, #f59e0b, #ef4444)'
+      gradient: 'linear-gradient(135deg, #f59f0b97, #ef444492)'
     }
   ];
-
-  // تقسيم المشاريع إلى صفين: الأول يحتوي على 3 مشاريع والثاني يحتوي على 1 مشروع
-  const firstRowProjects = projects.slice(0, 3); // أول 3 مشاريع
-  const secondRowProjects = projects.slice(3); // المشروع الرابع
 
   return (
     <section id="projects" className="scroll-mt-24 pt-[0rem] pb-[12rem]">
@@ -117,17 +113,10 @@ const Projects: React.FC = () => {
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>
         
-        
-        {/* الصف الأول: 3 مشاريع جنب بعض */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-          {firstRowProjects.map(p => <ProjectCard key={p.id} {...p} />)}
+        {/* جميع المشاريع في نفس الصف مع تكيف تلقائي */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map(p => <ProjectCard key={p.id} {...p} />)}
         </div>
-        
-        {/* الصف الثاني: مشروع واحد فقط في المنتصف */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-  {secondRowProjects.map(p => <ProjectCard key={p.id} {...p} />)}
-</div>
-
       </div>
     </section>
   );

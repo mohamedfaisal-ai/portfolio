@@ -8,8 +8,7 @@ const Footer: React.FC = () => {
     { icon: 'fab fa-twitter', label: 'Twitter', url: 'https://twitter.com/MohamedFai72065', color: 'bg-gradient-to-br from-sky-600 to-blue-700' },
     { icon: 'fab fa-linkedin-in', label: 'LinkedIn', url: 'https://linkedin.com/in/mohamed-faisal-748051360', color: 'bg-gradient-to-br from-blue-700 to-indigo-800' },
     { icon: 'fab fa-github', label: 'GitHub', url: 'https://github.com/mohamed-faisal-salem', color: 'bg-gradient-to-br from-slate-600 to-slate-700' },
-    { icon: 'fas fa-globe', label: 'Portfolio', url: 'https://mohamed-faisal-salem.github.io/My-Portfilio/', color: 'bg-gradient-to-br from-slate-500 to-gray-600' },
-    { icon: 'fab fa-whatsapp', label: 'WhatsApp', url: 'https://wa.me/201063941971', color: 'bg-gradient-to-br from-green-600 to-teal-700' },
+    { icon: 'fab fa-whatsapp', label: 'WhatsApp', url: 'https://wa.me/201063941971', color: 'bg-gradient-to-br from-green-600 to-teal-700' }
   ];
 
   return (
