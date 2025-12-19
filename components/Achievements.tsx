@@ -320,7 +320,7 @@ const Achievements: React.FC = () => {
       `}</style>
 
       <div className="achievements-container">
-        <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 relative inline-block">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-16 relative inline-block">
           Achievements
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>

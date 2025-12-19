@@ -64,7 +64,7 @@ const SkillCard: React.FC<{
       </div>
       
       {/* Skills list */}
-      <div className="skills-list flex-grow mb-6">
+      <div className="skills-list flex-grow mb-2">
         <ul className="space-y-3">
           {skills.map((skill, idx) => (
             <li 
@@ -179,12 +179,12 @@ const Skills: React.FC = () => {
       `}</style>
 
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold mb-12 relative inline-block">
+        <h2 className="text-4xl font-bold mb-16 relative inline-block">
           Technical Skills
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-600 rounded-full"></span>
         </h2>
         
-        <div className="stats-header text-center mb-10">
+        <div className="stats-header text-center mb-0">
           
         </div>
         

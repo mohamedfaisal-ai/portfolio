@@ -108,7 +108,7 @@ const Projects: React.FC = () => {
   return (
     <section id="projects" className="scroll-mt-24 pt-[0rem] pb-[12rem]">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold mb-12 relative inline-block">
+        <h2 className="text-4xl font-bold mb-16 relative inline-block">
           Featured Projects
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>

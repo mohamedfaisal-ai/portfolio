@@ -31,7 +31,7 @@ const Contact: React.FC = () => {
   return (
     <section id="contact" className="scroll-mt-24 pt-[0rem] pb-[0rem] relative">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold mb-12 relative inline-block">
+        <h2 className="text-4xl font-bold mb-16 relative inline-block">
           Contact with me
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>
@@ -40,7 +40,7 @@ const Contact: React.FC = () => {
         <div className="glass p-8 md:p-10 rounded-3xl border border-white/5 hover:border-blue-500/20 transition-all duration-500 mb-16">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* حقول الاسم والإيميل - مع margin 16px */}
-            <div className="grid md:grid-cols-2 gap-6 mx-10">
+            <div className="grid md:grid-cols-2 gap-6 mx-0">
               <div className="space-y-3">
                 <label className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
                   <i className="fas fa-user text-blue-400 text-xs"></i>
@@ -72,7 +72,7 @@ const Contact: React.FC = () => {
             </div>
             
             {/* حقل Subject - مع margin 16px */}
-            <div className="space-y-3 mx-10">
+            <div className="space-y-3 mx-0">
               <label className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
                 <i className="fas fa-tag text-blue-400 text-xs"></i>
                 Subject
@@ -88,7 +88,7 @@ const Contact: React.FC = () => {
             </div>
             
             {/* حقل الرسالة - مع margin 16px */}
-            <div className="space-y-3 mx-10">
+            <div className="space-y-3 mx-0">
               <label className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
                 <i className="fas fa-comment text-blue-400 text-xs"></i>
                 Your Message
@@ -104,7 +104,7 @@ const Contact: React.FC = () => {
             </div>
             
             {/* زر الإرسال - مع margin 16px */}
-            <div className="mx-10">
+            <div className="mx-0">
               <button 
                 type="submit" 
                 className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-900 to-purple-900 to-gray-800 text-white font-bold hover:shadow-2xl hover:shadow-indigo-900/50 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"

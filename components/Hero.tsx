@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
           Hi, I'm Mohamed Faisal
         </h1>
         <p className="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl">
-          Aspiring AI Engineer crafting intelligent solutions at the intersection of machine learning and software excellence.
+          CS & AI student passionate about Machine Learning and deep learning
         </p>
         <div className="flex flex-wrap gap-4">
           <a 
