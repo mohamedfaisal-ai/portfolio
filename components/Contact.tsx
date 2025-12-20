@@ -4,29 +4,33 @@ const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<null | 'success' | 'error'>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus(null);
+// في دالة handleSubmit
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setStatus(null);
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+  try {
+    // استخدم المسار النسبي الصحيح
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+    });
 
-      if (response.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setStatus('error');
-      }
-    } catch (error) {
+    const data = await response.json();
+    
+    if (response.ok && data.success) {
+      setStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } else {
       setStatus('error');
     }
+  } catch (error) {
+    setStatus('error');
+  }
 
-    setTimeout(() => setStatus(null), 5000);
-  };
+  setTimeout(() => setStatus(null), 5000);
+};
 
   return (
     <section id="contact" className="scroll-mt-24 pt-[0rem] pb-[0rem] relative">
