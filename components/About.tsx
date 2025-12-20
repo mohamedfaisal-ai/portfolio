@@ -2,7 +2,7 @@ import React from 'react';
 
 const About: React.FC = () => {
   const handleDownloadCV = () => {
-    const cvPath = '/cv.pdf';
+    const cvPath = '/Mohamed Faiaal Resume.pdf';
 
     fetch(cvPath)
       .then(res => {
