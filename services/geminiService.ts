@@ -279,7 +279,7 @@ WhatsApp: https://wa.me/201063941971
 
 certificates:
 ibm ML with python: https://myportfolio1-eosin-mu.vercel.app/machine-learning-python-certificate.pdf
-SeepLearning.ai (adrew ng) Neural Network: https://myportfolio1-eosin-mu.vercel.app/neural-networks-certificate.pdf
+DeepLearning.ai (adrew ng) Neural Network: https://myportfolio1-eosin-mu.vercel.app/neural-networks-certificate.pdf
 Ai for every one from iti: https://myportfolio1-eosin-mu.vercel.app/ai-for-everyone-certificate.pdf
 
 cv: https://myportfolio1-eosin-mu.vercel.app/Mohamed Faiaal Resume.pdf
