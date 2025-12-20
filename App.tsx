@@ -19,9 +19,9 @@ useEffect(() => {
   if (!vantaEffect && (window as any).VANTA) {
     // تحديد عدد النقاط حسب حجم الشاشة
     const isMobile = window.innerWidth < 768; // أقل من 768px = موبايل
-    const pointsCount = isMobile ? 5 : 15;       // أقل عدد للنقاط على الموبايل
-    const spacing = isMobile ? 32 : 30;          // نقاط الموبايل تنتشر أكثر
-    const maxDistance = isMobile ? 22 : 25;    // نقاط أقل للموبايل، أكتر للاب
+const pointsCount = isMobile ? 12 : 13;       // مضاعفات 12 - تبدو أكثر رياضية
+const spacing = isMobile ? 22 : 20;            // أرقام زوجية منظمة
+const maxDistance = isMobile ? 20 : 22;        // نسب ذهبية (1.618)
 
     setVantaEffect(
       (window as any).VANTA.NET({
