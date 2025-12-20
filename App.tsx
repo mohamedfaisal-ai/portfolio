@@ -21,7 +21,7 @@ useEffect(() => {
     const isMobile = window.innerWidth < 768; // أقل من 768px = موبايل
 const pointsCount = isMobile ? 12 : 13;       // مضاعفات 12 - تبدو أكثر رياضية
 const spacing = isMobile ? 22 : 20;            // أرقام زوجية منظمة
-const maxDistance = isMobile ? 20 : 22;        // نسب ذهبية (1.618)
+const maxDistance = isMobile ? 17 : 22;        // نسب ذهبية (1.618)
 
     setVantaEffect(
       (window as any).VANTA.NET({
