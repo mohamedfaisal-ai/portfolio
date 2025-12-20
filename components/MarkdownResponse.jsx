@@ -108,6 +108,10 @@ a: ({ node, children, href, ...props }) => {
     if (textStr.includes('Stack Overflow') || urlStr.includes('stackoverflow.com')) return 'Stack Overflow';
     if (textStr.includes('Discord') || urlStr.includes('discord.com')) return 'Discord';
     if (textStr.includes('WhatsApp') || urlStr.includes('201063941971')) return 'WhatsApp';
+    if (textStr.includes('ML(IBM)') || urlStr.includes('machine-learning-python-certificate.pdf')) return 'ML(IBM)';
+    if (textStr.includes('Neural Network(DeepLearning.ai)') || urlStr.includes('neural-networks-certificate.pdf')) return 'Neural Network(DeepLearning.ai)';
+    if (textStr.includes('AI for everyone(ITI)') || urlStr.includes('ai-for-everyone-certificate.pdf')) return 'AI for everyone(ITI)';
+    if (textStr.includes('CV') || urlStr.includes('Mohamed%20Faiaal%20Resume.pdf')) return 'CV';
     
     // محاولة استخراج اسم النطاق
     try {
