@@ -369,7 +369,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <div className="main-stat text-center mb-4 md:mb-6">
-                <div className="stat-number" data-target="913" style={{
+                <div className="stat-number" data-target="1255" style={{
                   fontSize: '2.2rem',
                   fontWeight: '800',
                   color: '#1F8ACB',
@@ -382,15 +382,15 @@ const Achievements: React.FC = () => {
               <div className="stat-details mb-4 md:mb-6 text-sm">
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Progress Level:</span>
-                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">Newbie</span>
+                  <span style={{ color: '#008000' }} className="font-semibold text-xs md:text-sm">pupil</span>
                 </div>
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Contests Participated:</span>
-                  <span className="text-green-400 font-semibold text-xs md:text-sm">3</span>
+                  <span className="text-green-400 font-semibold text-xs md:text-sm">4</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="opacity-70 text-xs md:text-sm">Problems Solved:</span>
-                  <span className="text-blue-400 font-semibold text-xs md:text-sm">63</span>
+                  <span className="text-blue-400 font-semibold text-xs md:text-sm">79</span>
                 </div>
               </div>
               
@@ -439,7 +439,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <div className="main-stat text-center mb-4 md:mb-6">
-                <div className="stat-number" data-target="8" style={{
+                <div className="stat-number" data-target="27" style={{
                   fontSize: '2.2rem',
                   fontWeight: '800',
                   color: '#ffa216b5',
@@ -453,15 +453,15 @@ const Achievements: React.FC = () => {
               <div className="difficulty-breakdown mb-4 md:mb-6 text-sm">
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-teal-400 text-xs md:text-sm">Easy</span>
-                  <span className="text-teal-400 font-semibold text-xs md:text-sm">5</span>
+                  <span className="text-teal-400 font-semibold text-xs md:text-sm">13</span>
                 </div>
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-yellow-400 text-xs md:text-sm">Medium</span>
-                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">2</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">12</span>
                 </div>
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-red-400 text-xs md:text-sm">Hard</span>
-                  <span className="text-red-400 font-semibold text-xs md:text-sm">1</span>
+                  <span className="text-red-400 font-semibold text-xs md:text-sm">2</span>
                 </div>
               </div>
               
