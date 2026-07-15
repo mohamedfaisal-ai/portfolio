@@ -386,7 +386,7 @@ const Achievements: React.FC = () => {
                 </div>
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Contests Participated:</span>
-                  <span className="text-green-400 font-semibold text-xs md:text-sm">4</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">4</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="opacity-70 text-xs md:text-sm">Problems Solved:</span>
