@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 const About: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle');
 
-  const handleDownloadCV = () => {
+  const handleViewCV = () => {
     const cvPath = '/Mohamed Faiaal Resume.pdf';
     setStatus('running');
 
@@ -83,16 +83,16 @@ const About: React.FC = () => {
 
         {/* CV command line — lives inside the terminal, not floating below it */}
         <button
-          onClick={handleDownloadCV}
+          onClick={handleViewCV}
           disabled={status === 'running'}
           className="w-full flex items-center gap-2 px-5 md:px-8 py-4 font-mono text-sm md:text-[15px] text-left bg-[#0d1117] hover:bg-[#11161d] transition-colors duration-200 group cursor-pointer disabled:cursor-wait"
-          title="Download CV"
+          title="View CV"
         >
           <span className="text-emerald-400">$</span>
           <span className="text-slate-300">
             {status === 'idle' && (
               <>
-                ./download_cv
+                ./view_cv
                 <span className="text-slate-600">.sh</span>
               </>
             )}
