@@ -1,16 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const About: React.FC = () => {
+  const [status, setStatus] = useState<'idle' | 'running' | 'error'>('idle');
+
   const handleDownloadCV = () => {
     const cvPath = '/Mohamed Faiaal Resume.pdf';
+    setStatus('running');
 
     fetch(cvPath)
       .then((res) => {
         if (!res.ok) throw new Error();
         window.open(cvPath, '_blank');
+        setStatus('idle');
       })
       .catch(() => {
-        alert('CV file is not available yet.');
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 2000);
       });
   };
 
@@ -27,7 +32,7 @@ const About: React.FC = () => {
 
       {/* Main Container - Full Terminal (No Margins/Padding) */}
       <div className="mt-[1.5rem] glass w-full rounded-[16px] overflow-hidden border border-slate-800/80 bg-[#0d1117] shadow-2xl">
-        
+
         {/* Terminal Header (Mac-style) */}
         <div className="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-slate-800 text-slate-400 text-xs select-none">
           <div className="flex items-center gap-2">
@@ -36,7 +41,7 @@ const About: React.FC = () => {
             <span className="w-3 h-3 rounded-full bg-green-500 inline-block opacity-80 hover:opacity-100 transition-opacity"></span>
           </div>
           <span className="font-mono text-slate-400 font-medium">about_me.py</span>
-          <div className="w-12 text-right text-[10px] text-slate-500">Python 3.11</div>
+          <div className="w-12 text-right text-[10px] text-slate-500">Python</div>
         </div>
 
         {/* Code Content */}
@@ -67,38 +72,40 @@ const About: React.FC = () => {
               <span className="pl-8 text-blue-400">print</span>(story)<br />
               <br />
               <br />
-              <span className="text-slate-500"># Execution</span><br />
               <span className="text-blue-300">me</span> = <span className="text-yellow-300">MohamedFaisal</span>()<br />
               <span className="text-blue-300">me</span>.<span className="text-blue-400">about_me</span>()
             </code>
           </pre>
         </div>
 
-      </div>
+        {/* Shell prompt divider */}
+        <div className="border-t border-slate-800/80" />
 
-      {/* CV Download Button (Outside & Below the Container) */}
-      <div className="mt-6 flex justify-start md:justify-end w-full">
+        {/* CV command line — lives inside the terminal, not floating below it */}
         <button
           onClick={handleDownloadCV}
-          className="
-            group
-            inline-flex items-center gap-3
-            px-6 py-3
-            rounded-lg
-            bg-[#0d1117] hover:bg-[#161b22]
-            border border-slate-800 hover:border-green-500/50
-            text-slate-400 hover:text-green-400
-            transition-all duration-300
-            font-mono text-sm
-            shadow-lg hover:shadow-[0_0_15px_rgba(74,222,128,0.2)]
-          "
-          title="Execute CV Download"
+          disabled={status === 'running'}
+          className="w-full flex items-center gap-2 px-5 md:px-8 py-4 font-mono text-sm md:text-[15px] text-left bg-[#0d1117] hover:bg-[#11161d] transition-colors duration-200 group cursor-pointer disabled:cursor-wait"
+          title="Download CV"
         >
-          <span className="text-pink-500 font-bold">~</span>
-          <span className="text-blue-400 group-hover:text-blue-300">$</span>
-          <span className="tracking-wider">./download_cv.sh</span>
-          <i className="fas fa-terminal ml-1 opacity-50 group-hover:opacity-100 group-hover:animate-pulse"></i>
+          <span className="text-emerald-400">$</span>
+          <span className="text-slate-300">
+            {status === 'idle' && (
+              <>
+                ./download_cv
+                <span className="text-slate-600">.sh</span>
+              </>
+            )}
+            {status === 'running' && <span className="text-slate-500">fetching Mohamed_Faisal_Resume.pdf...</span>}
+            {status === 'error' && <span className="text-red-400">error: CV file not found</span>}
+          </span>
+          <span className="ml-0.5 w-[7px] h-[16px] bg-slate-500 opacity-0 group-hover:opacity-100 animate-pulse transition-opacity" />
+          <span className="ml-auto flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-600 group-hover:text-blue-400 transition-colors">
+            <i className="fas fa-download text-[10px]"></i>
+            run
+          </span>
         </button>
+
       </div>
 
     </section>
