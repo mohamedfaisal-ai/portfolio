@@ -43,23 +43,33 @@ const About: React.FC = () => {
         <div className="p-5 md:p-8 font-mono text-sm md:text-[15px] leading-relaxed overflow-x-auto">
           <pre className="text-slate-300">
             <code>
-              <span className="text-purple-400">class</span> <span className="text-yellow-300">AIEngineer</span>:<br />
+              <span className="text-purple-400">class</span> <span className="text-yellow-300">MohamedFaisal</span>:<br />
               <span className="pl-4 text-purple-400">def</span> <span className="text-blue-400">__init__</span>(<span className="text-orange-300">self</span>):<br />
               <span className="pl-8 text-orange-300">self</span>.name = <span className="text-green-400">"Mohamed Faisal"</span><br />
-              <span className="pl-8 text-orange-300">self</span>.role = <span className="text-green-400">"3rd Year CS Student @ FCAI-CU"</span><br />
-              <span className="pl-8 text-orange-300">self</span>.focus = [<span className="text-green-400">"Machine Learning"</span>, <span className="text-green-400">"Deep Learning"</span>, <span className="text-green-400">"NLP"</span>]<br />
+              <span className="pl-8 text-orange-300">self</span>.role = <span className="text-green-400">"Computing &amp; AI Student @ Cairo University"</span><br />
+              <span className="pl-8 text-orange-300">self</span>.focus = [<span className="text-green-400">"Machine Learning"</span>, <span className="text-green-400">"Deep Learning"</span>]<br />
               <br />
-              <span className="pl-4 text-purple-400">def</span> <span className="text-blue-400">get_mission</span>(<span className="text-orange-300">self</span>) -&gt; <span className="text-cyan-300">str</span>:<br />
-              <span className="pl-8 text-purple-400">return</span> (<br />
-              <span className="pl-12 text-green-400">"Bridging academic knowledge with industry-level expertise "<br /></span>
-              <span className="pl-12 text-green-400">"to build intelligent systems that understand human language."</span><br />
-              <span className="pl-8">)</span><br />
+              <span className="pl-4 text-purple-400">def</span> <span className="text-blue-400">vision</span>(<span className="text-orange-300">self</span>) -&gt; <span className="text-cyan-300">str</span>:<br />
+              <span className="pl-8 text-purple-400">return</span> <span className="text-green-400">"My vision is to bridge academic knowledge with industry-level expertise, contributing to impactful AI solutions."</span><br />
               <br />
-              <span className="text-slate-500"># Continuous Learning Loop</span><br />
-              <span className="text-purple-400">while</span> <span className="text-orange-300">True</span>:<br />
-              <span className="pl-4 text-blue-300">learn</span>()<br />
-              <span className="pl-4 text-blue-300">build</span>()<br />
-              <span className="pl-4 text-blue-300">push_boundaries</span>()
+              <span className="pl-4 text-purple-400">def</span> <span className="text-blue-400">approach</span>(<span className="text-orange-300">self</span>) -&gt; <span className="text-cyan-300">str</span>:<br />
+              <span className="pl-8 text-purple-400">return</span> <span className="text-green-400">"Always learning. Always building. Always pushing boundaries."</span><br />
+              <br />
+              <span className="pl-4 text-purple-400">def</span> <span className="text-blue-400">about_me</span>(<span className="text-orange-300">self</span>):<br />
+              <span className="pl-8 text-slate-300">focus_str</span> = <span className="text-green-400">" and "</span>.<span className="text-blue-400">join</span>([<span className="text-green-400">", "</span>.<span className="text-blue-400">join</span>(<span className="text-orange-300">self</span>.focus[:-1]), <span className="text-orange-300">self</span>.focus[-1]])<br />
+              <span className="pl-8 text-slate-300">story</span> = (<br />
+              <span className="pl-12 text-green-400">f"Hey, I'm &#123;self.name&#125;, a &#123;self.role&#125;. "<br /></span>
+              <span className="pl-12 text-green-400">f"I'm into &#123;focus_str&#125;, mainly how it can help systems actually understand human language. "<br /></span>
+              <span className="pl-12 text-green-400">f"Still learning most of this through coursework and hands-on projects."<br /></span>
+              <span className="pl-12 text-green-400">f"&#123;self.vision()&#125;"<br /></span>
+              <span className="pl-12 text-green-400">f"&#123;self.approach()&#125;"<br /></span>
+              <span className="pl-8">)<br /></span>
+              <span className="pl-8 text-blue-400">print</span>(story)<br />
+              <br />
+              <br />
+              <span className="text-slate-500"># Execution</span><br />
+              <span className="text-blue-300">me</span> = <span className="text-yellow-300">MohamedFaisal</span>()<br />
+              <span className="text-blue-300">me</span>.<span className="text-blue-400">about_me</span>()
             </code>
           </pre>
         </div>
@@ -67,14 +77,27 @@ const About: React.FC = () => {
       </div>
 
       {/* CV Download Button (Outside & Below the Container) */}
-      <div className="mt-6 flex justify-start">
+      <div className="mt-6 flex justify-start md:justify-end w-full">
         <button
           onClick={handleDownloadCV}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 hover:border-blue-500/60 text-blue-400 hover:text-blue-300 cursor-pointer transition-all duration-300 w-full sm:w-auto justify-center hover:scale-[1.02] shadow-lg font-medium"
-          title="View CV"
+          className="
+            group
+            inline-flex items-center gap-3
+            px-6 py-3
+            rounded-lg
+            bg-[#0d1117] hover:bg-[#161b22]
+            border border-slate-800 hover:border-green-500/50
+            text-slate-400 hover:text-green-400
+            transition-all duration-300
+            font-mono text-sm
+            shadow-lg hover:shadow-[0_0_15px_rgba(74,222,128,0.2)]
+          "
+          title="Execute CV Download"
         >
-          <i className="fas fa-download"></i>
-          View CV
+          <span className="text-pink-500 font-bold">~</span>
+          <span className="text-blue-400 group-hover:text-blue-300">$</span>
+          <span className="tracking-wider">./download_cv.sh</span>
+          <i className="fas fa-terminal ml-1 opacity-50 group-hover:opacity-100 group-hover:animate-pulse"></i>
         </button>
       </div>
 
