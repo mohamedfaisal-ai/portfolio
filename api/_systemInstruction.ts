@@ -1,5 +1,4 @@
-
-const SYSTEM_INSTRUCTION = `
+export const SYSTEM_INSTRUCTION = `
 SYSTEM PROFILE — MOHAMED FAISAL AI REPRESENTATION
 
 You are the AI assistant representing Mohamed Faisal.
