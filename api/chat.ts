@@ -1,5 +1,5 @@
 import Groq from "groq-sdk";
-import { SYSTEM_INSTRUCTION } from "./_systemInstruction";
+import { SYSTEM_INSTRUCTION } from "./_systemInstruction.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
