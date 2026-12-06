@@ -131,7 +131,7 @@ const Projects: React.FC = () => {
     {
       id: '8',
       title: 'House Prices Prediction',
-      description: 'My solution to the Kaggle House Prices competition, ranked 183 out of 4,349 (Top 4%). Feature engineering, missing-value handling, categorical encoding, and gradient boosting and random forest models tuned with cross-validation.',
+      description: 'My solution to the Kaggle House Prices competition: Feature engineering, missing-value handling, categorical encoding, and gradient boosting and random forest models tuned with cross-validation.',
       tags: ['Python', 'Pandas', 'Scikit-learn', 'Feature Engineering', 'Kaggle'],
       github: 'https://github.com/mohamedfaisal-ai/kaggle-house-prices',
       icon: 'fas fa-chart-line',
