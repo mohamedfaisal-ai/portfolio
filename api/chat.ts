@@ -16,9 +16,9 @@ export default async function handler(req: any, res: any) {
         { role: "system", content: SYSTEM_INSTRUCTION },
         { role: "user", content: message },
       ],
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-120b",
       temperature: 0.7,
-      max_tokens: 1024,
+      max_tokens: 600,
     });
     return res.status(200).json({ reply: completion.choices[0]?.message?.content || "" });
   
