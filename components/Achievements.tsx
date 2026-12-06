@@ -369,7 +369,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <div className="main-stat text-center mb-4 md:mb-6">
-                <div className="stat-number" data-target="1255" style={{
+                <div className="stat-number" data-target="913" style={{
                   fontSize: '2.2rem',
                   fontWeight: '800',
                   color: '#1F8ACB',
@@ -382,7 +382,7 @@ const Achievements: React.FC = () => {
               <div className="stat-details mb-4 md:mb-6 text-sm">
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Progress Level:</span>
-                  <span style={{ color: '#008000' }} className="font-semibold text-xs md:text-sm">pupil</span>
+                  <span style={{ color: '#008000' }} className="font-semibold text-xs md:text-sm">newbie</span>
                 </div>
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Contests Participated:</span>
@@ -395,7 +395,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <a 
-                href="https://codeforces.com/profile/mohamedfaisal1" 
+                href="https://codeforces.com/profile/mohamed_faisal" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
@@ -439,7 +439,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <div className="main-stat text-center mb-4 md:mb-6">
-                <div className="stat-number" data-target="27" style={{
+                <div className="stat-number" data-target="43" style={{
                   fontSize: '2.2rem',
                   fontWeight: '800',
                   color: '#ffa216b5',
@@ -453,20 +453,20 @@ const Achievements: React.FC = () => {
               <div className="difficulty-breakdown mb-4 md:mb-6 text-sm">
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-teal-400 text-xs md:text-sm">Easy</span>
-                  <span className="text-teal-400 font-semibold text-xs md:text-sm">13</span>
+                  <span className="text-teal-400 font-semibold text-xs md:text-sm">22</span>
                 </div>
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-yellow-400 text-xs md:text-sm">Medium</span>
-                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">12</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">18</span>
                 </div>
                 <div className="flex justify-between items-center mb-2 md:mb-3">
                   <span className="text-red-400 text-xs md:text-sm">Hard</span>
-                  <span className="text-red-400 font-semibold text-xs md:text-sm">2</span>
+                  <span className="text-red-400 font-semibold text-xs md:text-sm">3</span>
                 </div>
               </div>
               
               <a 
-                href="https://leetcode.com/u/mohamedfaisal06/" 
+                href="https://leetcode.com/u/mohamedfaisal-ai/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
@@ -511,11 +511,11 @@ const Achievements: React.FC = () => {
               
               <div className="stats-grid-mini grid grid-cols-2 gap-3 md:gap-4 mb-4 md:mb-6">
                 <div className="text-center p-2 md:p-4 rounded-lg" style={{ background: 'rgba(139, 92, 246, 0.1)' }}>
-                  <div className="text-xl md:text-2xl font-bold text-purple-400 mb-1">105</div>
+                  <div className="text-xl md:text-2xl font-bold text-purple-400 mb-1">192</div>
                   <div className="text-xs md:text-sm opacity-80">Total Commits</div>
                 </div>
                 <div className="text-center p-2 md:p-4 rounded-lg" style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
-                  <div className="text-xl md:text-2xl font-bold text-green-400 mb-1">7</div>
+                  <div className="text-xl md:text-2xl font-bold text-green-400 mb-1">17</div>
                   <div className="text-xs md:text-sm opacity-80">Repositories</div>
                 </div>
               </div>
@@ -532,7 +532,7 @@ const Achievements: React.FC = () => {
               </div>
               
               <a 
-                href="https://github.com/mohamed-faisal-salem" 
+                href="https://github.com/mohamedfaisal-ai" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="profile-link flex items-center justify-center gap-2 py-2 md:py-3 px-3 md:px-4 rounded-lg transition-all text-sm md:text-base"
