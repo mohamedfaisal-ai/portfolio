@@ -68,31 +68,29 @@ const Projects: React.FC = () => {
   const projects: Project[] = [
     {
       id: '1',
+      title: 'Masroofy',
+      description: 'A Django expense tracker that turns a monthly allowance into a daily spending limit. PIN login with account lockout, budget cycles that recalculate a safe daily limit from the remaining balance and the remaining days, expense tracking by category, spending alerts at 80%, and a dashboard with a category breakdown chart. Built as a university software engineering team project, with a service layer per app and Sphinx documentation.',
+      tags: ['Django', 'Python', 'SQLite', 'HTML/CSS', 'Team Project'],
+      icon: 'fas fa-wallet',
+      gradient: 'linear-gradient(135deg, #8a5cf6a1, #10b98199)'
+    },
+    {
+      id: '2',
       title: 'Telawat',
       description: 'A production-ready Android app with 200+ Quran reciters, supporting online streaming, offline downloads, intelligent caching, and a polished Material Design UI.',
       tags: ['Java', 'Android Studio', 'Firebase', 'API Integration'],
-      link: 'https://play.google.com/store/apps/details?id=com.aap.quraankareem',
       github: 'https://github.com/mohamedfaisal-ai/Telawat.git',
       icon: 'fas fa-mobile-alt',
       gradient: 'linear-gradient(135deg, #10b98199, #3b83f6a1)'
     },
     {
-      id: '2',
-      title: 'Baby Photoshop',
-      description: 'A comprehensive C++ image processing application with 12+ filters, modular architecture, a clean professional UI, and support for multiple image formats.',
-      tags: ['C++', 'OOP', 'Image Processing', 'Git Collaboration', 'Algorithms'],
-      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment1.git',
-      icon: 'fas fa-image',
-      gradient: 'linear-gradient(135deg, #8a5cf69d, #ec489aa1)'
-    },
-    {
       id: '3',
-      title: 'Tic-Tac-Toe Game',
-      description: 'An extensible Tic-Tac-Toe game framework featuring 13 variants with computer opponents. Implemented the Minimax algorithm for intelligent AI moves.',
-      tags: ['C++', 'Game Development', 'Minimax Algorithm', 'OOP'],
-      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment3.git',
-      icon: 'fas fa-gamepad',
-      gradient: 'linear-gradient(135deg, #3b83f6ae, #8a5cf6ad)'
+      title: 'Recipe Finder',
+      description: 'A Django recipe platform built by a five-person team. I owned the accounts module: signup, login, profile pages and avatar upload, wired into the shared project. The app covers recipe browsing, favourites and an admin dashboard.',
+      tags: ['Django', 'Python', 'HTML/CSS', 'JavaScript', 'Team Project'],
+      github: 'https://github.com/AbdelrahmanWael32/Recipe-django',
+      icon: 'fas fa-utensils',
+      gradient: 'linear-gradient(135deg, #ef444499, #f59f0b97)'
     },
     {
       id: '4',
@@ -102,7 +100,47 @@ const Projects: React.FC = () => {
       github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment2.git',
       icon: 'fas fa-music',
       gradient: 'linear-gradient(135deg, #f59f0b97, #ef444492)'
+    },
+    {
+      id: '5',
+      title: 'Baby Photoshop',
+      description: 'A comprehensive C++ image processing application with 12+ filters, modular architecture, a clean professional UI, and support for multiple image formats.',
+      tags: ['C++', 'OOP', 'Image Processing', 'Git Collaboration', 'Algorithms'],
+      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment1.git',
+      icon: 'fas fa-image',
+      gradient: 'linear-gradient(135deg, #8a5cf69d, #ec489aa1)'
+    },
+    {
+      id: '6',
+      title: 'Tic-Tac-Toe Game',
+      description: 'An extensible Tic-Tac-Toe game framework featuring 13 variants with computer opponents. Implemented the Minimax algorithm for intelligent AI moves.',
+      tags: ['C++', 'Game Development', 'Minimax Algorithm', 'OOP'],
+      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment3.git',
+      icon: 'fas fa-gamepad',
+      gradient: 'linear-gradient(135deg, #3b83f6ae, #8a5cf6ad)'
+    },
+    {
+      id: '7',
+      title: 'Coworking Space Database',
+      description: 'A SQL Server database for a coworking space covering members, workspaces, urban hubs, equipment and reservations. Normalized schema with foreign keys and seed data, plus a C# WinForms client to browse available workspaces.',
+      tags: ['C#', 'SQL Server', 'T-SQL', 'WinForms', 'Database Design'],
+      github: 'https://github.com/mohamedfaisal-ai/CoworkingDB',
+      icon: 'fas fa-database',
+      gradient: 'linear-gradient(135deg, #3b83f6ae, #10b98199)'
+    },
+    {
+      id: '8',
+      title: 'House Prices Prediction',
+      description: 'My solution to the Kaggle House Prices competition, ranked 183 out of 4,349 (Top 4%). Feature engineering, missing-value handling, categorical encoding, and gradient boosting and random forest models tuned with cross-validation.',
+      tags: ['Python', 'Pandas', 'Scikit-learn', 'Feature Engineering', 'Kaggle'],
+      github: 'https://github.com/mohamedfaisal-ai/kaggle-house-prices',
+      icon: 'fas fa-chart-line',
+      gradient: 'linear-gradient(135deg, #10b98199, #3b83f6a1)'
     }
+
+
+
+    
   ];
 
   return (
