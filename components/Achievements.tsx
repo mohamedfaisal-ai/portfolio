@@ -382,15 +382,15 @@ const Achievements: React.FC = () => {
               <div className="stat-details mb-4 md:mb-6 text-sm">
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Progress Level:</span>
-                  <span style={{ color: '#008000' }} className="font-semibold text-xs md:text-sm">newbie</span>
+                  <span style={{ color: '#808080' }} className="font-semibold text-xs md:text-sm">newbie</span>
                 </div>
                 <div className="flex justify-between mb-2 md:mb-3">
                   <span className="opacity-70 text-xs md:text-sm">Contests Participated:</span>
-                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">4</span>
+                  <span className="text-yellow-400 font-semibold text-xs md:text-sm">3</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="opacity-70 text-xs md:text-sm">Problems Solved:</span>
-                  <span className="text-blue-400 font-semibold text-xs md:text-sm">79</span>
+                  <span className="text-blue-400 font-semibold text-xs md:text-sm">81</span>
                 </div>
               </div>
               
