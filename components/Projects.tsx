@@ -72,7 +72,7 @@ const Projects: React.FC = () => {
       description: 'A production-ready Android app with 200+ Quran reciters, supporting online streaming, offline downloads, intelligent caching, and a polished Material Design UI.',
       tags: ['Java', 'Android Studio', 'Firebase', 'API Integration'],
       link: 'https://play.google.com/store/apps/details?id=com.aap.quraankareem',
-      github: 'https://github.com/mohamed-faisal-salem/Telawat.git',
+      github: 'https://github.com/mohamedfaisal-ai/Telawat.git',
       icon: 'fas fa-mobile-alt',
       gradient: 'linear-gradient(135deg, #10b98199, #3b83f6a1)'
     },
@@ -81,7 +81,7 @@ const Projects: React.FC = () => {
       title: 'Baby Photoshop',
       description: 'A comprehensive C++ image processing application with 12+ filters, modular architecture, a clean professional UI, and support for multiple image formats.',
       tags: ['C++', 'OOP', 'Image Processing', 'Git Collaboration', 'Algorithms'],
-      github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment1.git',
+      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment1.git',
       icon: 'fas fa-image',
       gradient: 'linear-gradient(135deg, #8a5cf69d, #ec489aa1)'
     },
@@ -90,7 +90,7 @@ const Projects: React.FC = () => {
       title: 'Tic-Tac-Toe Game',
       description: 'An extensible Tic-Tac-Toe game framework featuring 13 variants with computer opponents. Implemented the Minimax algorithm for intelligent AI moves.',
       tags: ['C++', 'Game Development', 'Minimax Algorithm', 'OOP'],
-      github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment3.git',
+      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment3.git',
       icon: 'fas fa-gamepad',
       gradient: 'linear-gradient(135deg, #3b83f6ae, #8a5cf6ad)'
     },
@@ -99,7 +99,7 @@ const Projects: React.FC = () => {
       title: 'Audio Player',
       description: 'A feature-rich audio player built with JUCE framework. Includes playlist management, real-time waveform visualization, A-B looping, and audio effects processing. Demonstrates advanced OOP principles and professional UI/UX design.',
       tags: ['C++', 'JUCE Framework', 'Audio Processing', 'GUI Development', 'OOP'],
-      github: 'https://github.com/mohamed-faisal-salem/CS213-OOP-Programming-Assignment2.git',
+      github: 'https://github.com/mohamedfaisal-ai/CS213-OOP-Programming-Assignment2.git',
       icon: 'fas fa-music',
       gradient: 'linear-gradient(135deg, #f59f0b97, #ef444492)'
     }
@@ -113,7 +113,6 @@ const Projects: React.FC = () => {
           <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-blue-500 rounded-full"></span>
         </h2>
         
-        {/* جميع المشاريع في نفس الصف مع تكيف تلقائي */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map(p => <ProjectCard key={p.id} {...p} />)}
         </div>
