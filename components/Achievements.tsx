@@ -37,7 +37,7 @@ const Achievements: React.FC = () => {
       id: '1',
       title: 'House Prices Competition',
       badge: 'Expert',
-      rank: 'Top 4% Globally',
+      rank: 'Regression',
       platform: 'Kaggle',
       description: 'Applied advanced regression and feature engineering to predict residential home prices with exceptional accuracy.',
       skills: ['Regression', 'XGBoost', 'Feature Engineering'],
@@ -49,7 +49,7 @@ const Achievements: React.FC = () => {
       id: '2',
       title: 'Titanic ML Competition',
       badge: 'Contributor',
-      rank: 'Top 5% Globally',
+      rank: 'Classification',
       platform: 'Kaggle',
       description: 'Implemented classification algorithms to predict passenger survival, developing strong preprocessing skills.',
       skills: ['Classification', 'Random Forest', 'Data Preprocessing'],
@@ -558,7 +558,7 @@ const Achievements: React.FC = () => {
             <div className="achievement-header flex justify-between items-start mb-4 md:mb-6">
               <div className="achievement-badge px-3 py-1.5 md:px-4 md:py-2 rounded-full text-white font-semibold text-xs md:text-sm"
                 style={{ background: 'linear-gradient(135deg, #b57506ff, #b36104ff)' }}>
-                <i className="fas fa-crown mr-1 md:mr-2"></i>Top 4%
+                <i className="fas fa-crown mr-1 md:mr-2"></i>Regression
               </div>
               <div className="achievement-platform flex items-center gap-1 md:gap-2 text-blue-300 text-xs md:text-sm">
                 <i className="fab fa-kaggle text-xs md:text-sm"></i>
@@ -576,9 +576,7 @@ const Achievements: React.FC = () => {
             </h3>
             
             <p className="achievement-description opacity-90 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
-              Ranked in the <strong>top 4% globally</strong> in Kaggle's House Prices competition. 
-              Applied advanced regression techniques and feature engineering to predict 
-              residential home prices with high accuracy.
+              Built a full regression pipeline for Kaggle's House Prices competition: extensive feature engineering, missing-value handling, categorical encoding, and gradient boosting and random forest models tuned with cross-validation.
             </p>
             
             <div className="achievement-skills mb-4 md:mb-6">
@@ -618,7 +616,7 @@ const Achievements: React.FC = () => {
             <div className="achievement-header flex justify-between items-start mb-4 md:mb-6">
               <div className="achievement-badge px-3 py-1.5 md:px-4 md:py-2 rounded-full text-white font-semibold text-xs md:text-sm"
                 style={{ background: 'linear-gradient(135deg, #8a5cf6bf, #7c3aedd1)' }}>
-                <i className="fas fa-star mr-1 md:mr-2"></i>Top 5%
+                <i className="fas fa-star mr-1 md:mr-2"></i>Classification
               </div>
               <div className="achievement-platform flex items-center gap-1 md:gap-2 text-blue-300 text-xs md:text-sm">
                 <i className="fab fa-kaggle text-xs md:text-sm"></i>
@@ -636,9 +634,7 @@ const Achievements: React.FC = () => {
             </h3>
             
             <p className="achievement-description opacity-90 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
-              Achieved <strong>top 5% global ranking</strong> in the Titanic ML competition. 
-              Implemented classification algorithms to predict passenger survival with 
-              precision and developed strong data preprocessing skills.
+              Built a classification pipeline for the Titanic ML competition: exploratory analysis, missing-value handling, feature engineering, and several models compared with cross-validation.
             </p>
             
             <div className="achievement-skills mb-4 md:mb-6">
