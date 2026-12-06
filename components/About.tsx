@@ -62,7 +62,7 @@ const About: React.FC = () => {
   };
 
   const handleViewCV = () => {
-    const cvPath = '/Mohamed Faiaal Resume.pdf';
+    const cvPath = '/Mohamed-Faisal-Resume.pdf';
     setCvStatus('running');
 
     fetch(cvPath)
@@ -193,7 +193,7 @@ const About: React.FC = () => {
                 <span className="text-slate-600">.sh</span>
               </>
             )}
-            {cvStatus === 'running' && <span className="text-slate-500">fetching Mohamed_Faisal_Resume.pdf...</span>}
+            {cvStatus === 'running' && <span className="text-slate-500">fetching Mohamed-Faisal-Resume.pdf...</span>}
             {cvStatus === 'error' && <span className="text-red-400">error: CV file not found</span>}
           </span>
           <span className="ml-0.5 w-[7px] h-[16px] bg-slate-500 opacity-0 group-hover:opacity-100 animate-pulse transition-opacity" />
