@@ -49,7 +49,7 @@ const Achievements: React.FC = () => {
       id: '2',
       title: 'Titanic ML Competition',
       badge: 'Contributor',
-      rank: 'Top 25% Globally',
+      rank: 'Top 5% Globally',
       platform: 'Kaggle',
       description: 'Implemented classification algorithms to predict passenger survival, developing strong preprocessing skills.',
       skills: ['Classification', 'Random Forest', 'Data Preprocessing'],
@@ -618,7 +618,7 @@ const Achievements: React.FC = () => {
             <div className="achievement-header flex justify-between items-start mb-4 md:mb-6">
               <div className="achievement-badge px-3 py-1.5 md:px-4 md:py-2 rounded-full text-white font-semibold text-xs md:text-sm"
                 style={{ background: 'linear-gradient(135deg, #8a5cf6bf, #7c3aedd1)' }}>
-                <i className="fas fa-star mr-1 md:mr-2"></i>Top 25%
+                <i className="fas fa-star mr-1 md:mr-2"></i>Top 5%
               </div>
               <div className="achievement-platform flex items-center gap-1 md:gap-2 text-blue-300 text-xs md:text-sm">
                 <i className="fab fa-kaggle text-xs md:text-sm"></i>
@@ -636,7 +636,7 @@ const Achievements: React.FC = () => {
             </h3>
             
             <p className="achievement-description opacity-90 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
-              Achieved <strong>top 25% global ranking</strong> in the Titanic ML competition. 
+              Achieved <strong>top 5% global ranking</strong> in the Titanic ML competition. 
               Implemented classification algorithms to predict passenger survival with 
               precision and developed strong data preprocessing skills.
             </p>
