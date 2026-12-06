@@ -124,7 +124,7 @@ const Certifications: React.FC = () => {
                <div className="text-center p-12">
                  <i className="fas fa-file-pdf text-6xl mb-4"></i>
                  <p className="text-xl">Certificate Preview</p>
-                 <p className="text-sm opacity-60">PDF: {selectedCert.pdfUrl.split('/').pop()}</p>
+                 <p className="text-sm opacity-60">File: {selectedCert.pdfUrl.split('/').pop()}</p>
                  <p className="mt-4 text-slate-400">To view the actual certificate, click the download button</p>
                </div>
             </div>
