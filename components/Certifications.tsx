@@ -40,6 +40,26 @@ const Certifications: React.FC = () => {
       skills: ['AI Strategy', 'Machine Learning Basics'],
       pdfUrl: '/ai-for-everyone-certificate.pdf',
       icon: 'fas fa-robot'
+    },
+    {
+      id: '4',
+      title: 'Python',
+      provider: 'Kaggle',
+      duration: '5 Hours',
+      date: '01/2026',
+      skills: ['Syntax & Functions', 'Lists & Loops', 'Dictionaries', 'External Libraries'],
+      pdfUrl: '/Python.png',
+      icon: 'fas fa-code'
+    },
+    {
+      id: '5',
+      title: 'Pandas',
+      provider: 'Kaggle',
+      duration: '4 Hours',
+      date: '01/2026',
+      skills: ['DataFrames', 'Indexing & Selecting', 'Grouping & Sorting', 'Data Types'],
+      pdfUrl: '/Pandas.png',
+      icon: 'fas fa-table'
     }
   ];
 
@@ -115,7 +135,7 @@ const Certifications: React.FC = () => {
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 font-bold hover:shadow-lg hover:shadow-blue-500/20 transition-all"
               >
-                Download PDF
+                Download
               </a>
               <button onClick={() => setSelectedCert(null)} className="px-6 py-2 rounded-xl bg-slate-800 font-bold hover:bg-slate-700">Close</button>
             </div>
