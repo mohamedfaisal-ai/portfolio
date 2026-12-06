@@ -21,7 +21,11 @@ export default async function handler(req: any, res: any) {
       max_tokens: 1024,
     });
     return res.status(200).json({ reply: completion.choices[0]?.message?.content || "" });
-  } catch (e) {
+  
+  } catch (e: any) {
+    console.error("Groq error:", e?.status, e?.message);
     return res.status(500).json({ error: "Server error" });
   }
+
 }
+
